@@ -1,7 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.optbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:10px 0;display:flex;flex-direction:column;gap:8px}
-.optbox label{display:flex;flex-direction:column;gap:2px}
-.optrow{display:flex;gap:8px}.optrow input{flex:1;min-width:0;max-width:240px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--bg);color:var(--fg)}
-</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>관리 시스템</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -36,6 +33,14 @@ h1{font-size:24px;margin:0;letter-spacing:-.01em;text-wrap:balance}
 .btn:hover{border-color:var(--accent)}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.smst{font:inherit;font-size:12.5px;font-weight:600;border-radius:999px;padding:5px 11px;cursor:pointer;border:1px solid color-mix(in srgb,var(--ok,#2f9a5e) 50%,transparent);background:color-mix(in srgb,var(--ok,#2f9a5e) 12%,transparent);color:var(--ok,#2f9a5e);white-space:nowrap}
+.smst.off{border-color:color-mix(in srgb,var(--danger) 45%,transparent);background:color-mix(in srgb,var(--danger) 10%,transparent);color:var(--danger)}
+.subnav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.subnav .segs{display:inline-flex;background:var(--surface-2);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.subnav .segs button{font:inherit;font-size:14px;font-weight:600;border:none;background:transparent;color:var(--muted);padding:6px 12px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.subnav .segs button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.subnav .subbmw{font:inherit;font-size:13.5px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:6px 12px;border-radius:999px;cursor:pointer}
+.subnav .subbmw[aria-pressed="true"]{background:var(--fg);color:var(--surface);border-color:var(--fg)}
 .btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
 .btn.danger{color:var(--danger)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
@@ -74,6 +79,7 @@ textarea{resize:vertical;width:100%}
 .memo{grid-column:1/-1;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
 .memo.clamp .mt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .memo .mmore{font:inherit;font-size:12.5px;font-weight:700;color:var(--accent);background:none;border:none;padding:2px 0 0;cursor:pointer}
+.hon{font-size:13px;font-weight:600;color:var(--accent);margin-left:2px}
 .notice{background:var(--warn-soft);color:var(--warn);border-radius:var(--r);padding:10px 14px;font-size:14px}
 dialog{border:none;border-radius:14px;padding:0;background:var(--surface);color:var(--fg);width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
 dialog::backdrop{background:rgba(5,15,20,.55)}
@@ -273,7 +279,8 @@ label.full{grid-column:1/-1}
 .pc-quick,.pc-chips{display:flex;gap:6px;flex-wrap:wrap}
 .pc-quick button,.pc-chips button{font:inherit;color:inherit;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer}
 .pc-chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
-.pc-foot{display:flex;gap:8px;flex-wrap:wrap;padding-top:4px}
+.pc-sheet>.pc-hd{order:-2}
+.pc-foot{display:flex;gap:8px;flex-wrap:wrap;order:-1;padding-bottom:10px;border-bottom:1px solid var(--line,rgba(127,127,127,.25))}
 .pc-foot .r{display:flex;gap:8px;margin-left:auto}
 .pc-att{display:flex;flex-wrap:wrap;gap:8px}
 .pc-att .f{position:relative;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
@@ -452,6 +459,13 @@ label.full{grid-column:1/-1}
 .ib-raw{background:var(--surface);border-radius:8px;padding:6px 10px}
 .ib-raw summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--accent)}
 .ib-raw pre{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans);font-size:12.5px;line-height:1.5;max-height:260px;overflow:auto}
+.ib-chk{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--accent);cursor:pointer;margin:-2px 0 2px}
+.ib-chk input{width:20px;height:20px;accent-color:var(--accent)}
+.ib-card.ib-on,[data-ibid].ib-on{box-shadow:inset 0 0 0 2px var(--accent)}
+.ib-bulk{position:sticky;top:-16px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--r);padding:10px 12px}
+.ib-bulk b{margin-right:auto;font-size:14px}
+.ib-bulk .btn{padding:7px 12px;font-size:13px}
+.ib-bulk .btn.danger.arm{background:var(--danger);color:#fff;border-color:var(--danger)}
 .ib-state{font-size:12.5px;color:var(--muted);text-align:center;margin:0}
 .ib-part{border-left:3px solid var(--accent-soft);padding:2px 0 2px 10px;display:grid;gap:4px}
 .ib-part .ib-top{font-size:12.5px}
@@ -506,6 +520,33 @@ label.full{grid-column:1/-1}
 .fold-body[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.fold .chev{transition:none}}
 #smsOffList .chip{font:inherit;font-size:12px;border:none;cursor:pointer}
+/* --- 세컨폰 문자 --- */
+.sc-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.sc-card h3{font-size:15px;margin:0}
+.sc-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.sc-sw{font:inherit;font-size:16px;font-weight:700;border-radius:999px;padding:10px 20px;cursor:pointer;border:2px solid var(--line);background:var(--surface-2);color:var(--muted);min-width:140px}
+.sc-sw[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.sc-sw[aria-pressed="false"]{border-color:var(--warn);color:var(--warn);background:var(--warn-soft)}
+.sc-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.sc-seg button{font:inherit;font-size:14px;font-weight:600;border:none;background:var(--surface);color:var(--muted);padding:8px 16px;cursor:pointer}
+.sc-seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+.sc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sc-stat{background:var(--surface-2);border-radius:8px;padding:8px 10px}
+.sc-stat .k{font-size:12px;color:var(--muted)}
+.sc-stat .v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.sc-card textarea{line-height:1.55}
+.sc-card label{flex-direction:row;align-items:center;flex-wrap:wrap;gap:2px;font-weight:600}
+.sc-tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--surface-2);color:var(--muted);margin-left:6px}
+.sc-tag.on{background:var(--accent-soft);color:var(--accent)}
+.sc-pv{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;background:var(--surface-2);border-radius:12px;padding:10px 12px;max-width:420px}
+.sc-bar{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;justify-content:flex-end;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.sc-bar .meta{margin-right:auto}
+.sc-tips{margin:0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.7}
+/* 달력 칸: 하루 최대 6줄까지 보이게 촘촘하게 */
+.pc-cell{gap:2px;min-height:clamp(110px,16vh,170px)}
+.pc-bar,.pc-hname{font-size:12px;line-height:1.45;text-overflow:ellipsis}
+.pc-more{font-size:12px;font-weight:700;color:var(--accent);padding-inline:4px}
+@media (max-width:560px){.pc-bar,.pc-hname{font-size:10.5px;line-height:1.4;padding-inline:2px}.pc-cell{gap:2px}}
 </style>
 
 <div class="wrap">
@@ -529,10 +570,11 @@ label.full{grid-column:1/-1}
     <button class="tab" type="button" role="tab" id="tabCal" data-tab="cal" aria-selected="true">캘린더 <span class="count" id="calBadge" hidden>0</span></button>
     <button class="tab" type="button" role="tab" id="tabPS" data-tab="ps" aria-selected="false">가망 고객 <span class="count" id="psBadge" hidden>0</span></button>
     <button class="tab" type="button" role="tab" id="tabLedger" data-tab="ledger" aria-selected="false">출고 고객(현대)</button>
-    <button class="tab" type="button" role="tab" id="tabBmw" data-tab="bmw" aria-selected="false">출고 고객(BMW)</button>
-    <button class="tab" type="button" role="tab" id="tabAlerts" data-tab="alerts" aria-selected="false">보험 만료 알림 <span class="count" id="tabBadge" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tabCare" data-tab="care" aria-selected="false">안부 인사 <span class="count" id="careBadge" hidden>0</span></button>
-    <button class="tab" type="button" role="tab" id="tabSms" data-tab="sms" aria-selected="false">자동 문자 <span class="count" id="smsBadge" style="background:var(--danger)" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" hidden id="tabBmw" data-tab="bmw" aria-selected="false">출고 고객(BMW)</button>
+    <button class="tab" type="button" role="tab" hidden id="tabAlerts" data-tab="alerts" aria-selected="false">보험 만료 알림 <span class="count" id="tabBadge" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" hidden id="tabCare" data-tab="care" aria-selected="false">안부 인사 <span class="count" id="careBadge" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tabSms" data-tab="sms" aria-selected="false">자동 문자 <span class="count" id="smsCareBadge" style="display:none" hidden>0</span><span class="count" id="smsBadge" style="background:var(--danger)" hidden>0</span></button>
+    <button class="tab" type="button" role="tab" id="tabSecond" data-tab="second" aria-selected="false">세컨폰 문자</button>
     <button class="tab" type="button" role="tab" id="tabProfit" data-tab="profit" aria-selected="false" hidden>수익</button>
     <button class="tab" type="button" role="tab" id="tabCalc" data-tab="calc" aria-selected="false" hidden>수당 계산기</button>
     <button class="tab" type="button" role="tab" id="tabFin" data-tab="fin" aria-selected="false" hidden>금융 계산기</button>
@@ -540,7 +582,7 @@ label.full{grid-column:1/-1}
   </nav>
 
   <div id="viewAlerts" class="view" hidden>
-    <p class="lead">보험 만료일은 <b>시행일 + 1년</b>으로 계산하고 매년 반복돼요. 만료 <b>60일 전</b>에 한 번, <b>30일 전</b>에 한 번 연락하고 체크해 두세요.</p>
+    <p class="lead">보험 만료일은 <b>시행일 + 1년</b>으로 계산하고 매년 반복돼요. <b>렌트</b> 고객은 보험 연락 없이 렌트 만기만, <b>리스</b> 고객은 보험 연락과 리스 만기를 모두 챙겨요. 만료 <b>60일 전</b>에 한 번, <b>30일 전</b>에 한 번 연락하고 체크해 두세요.</p>
     <div class="stats">
       <button class="stat" type="button" data-af="all"><div class="k">60일 내 만료</div><div class="v" id="aAll">–</div></button>
       <button class="stat warn" type="button" data-af="need"><div class="k">지금 연락할 고객</div><div class="v" id="aNeed">–</div></button>
@@ -550,7 +592,7 @@ label.full{grid-column:1/-1}
   </div>
 
   <div id="viewCare" class="view" hidden>
-    <p class="lead">출고하면 바로 <b>출고 감사 인사</b>, 이후 <b>1·3·6·12·24·36·48·60개월</b>마다 안부 인사 시점을 계산해요. 연락하고 체크하면 다음 시점으로 넘어가요. 지난 시점을 놓쳤으면 가장 최근 시점만 연락 대상으로 보여드려요.</p>
+    <p class="lead">차량 등록 3일 뒤 <b>출고 감사 인사</b>, 이후 <b>1·3·6·12·24·36·48·60개월</b>마다 안부 인사 시점을 계산해요. 연락하고 체크하면 다음 시점으로 넘어가요. 지난 시점을 놓쳤으면 가장 최근 시점만 연락 대상으로 보여드려요.</p>
     <div class="stats">
       <button class="stat warn" type="button" data-cf="due"><div class="k">지금 연락할 고객</div><div class="v" id="cDue">–</div></button>
       <button class="stat" type="button" data-cf="soon"><div class="k">30일 내 예정</div><div class="v" id="cSoon">–</div></button>
@@ -563,12 +605,28 @@ label.full{grid-column:1/-1}
 
 
   <div id="viewSms" class="view" hidden>
-    <p class="lead"><b>출고 감사 · 안부 인사 · 보험 만기 안내</b> 문자를 시점에 맞춰 <b>매일 오후 2시</b>에 본폰(010-7724-0439)에서 자동으로 보내요. 시점 3일 전에 아래 목록에 올라오니, 그 전에 문구를 고치거나 빼면 돼요. 보내고 나면 안부 인사·보험 만료 알림에 <b>연락 완료</b>가 자동으로 체크돼요.</p>
+    <div class="lead" style="max-width:none">
+      <div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between"><p style="margin:0;max-width:65ch">시점에 맞는 문자를 <b>매일 오후 2시</b>에 본폰(010-7724-0439)에서 자동으로 보내요. 보낼 날 <b>3일 전</b>(명절은 7일 전)부터 아래 목록에 올라오니, 그 전에 문구를 고치거나 <b>보내지 않기</b>를 누르면 돼요. 보내거나 '보내지 않기'를 누르면 해당 연락은 <b>완료</b>로 자동 체크되고 다음 시점으로 넘어가요.</p><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:none"><button class="check" type="button" id="moBtn" aria-expanded="false">📵 수신거부 명단 <span class="count" id="moN" hidden>0</span></button><button class="check" type="button" id="smsGuideBtn" aria-expanded="false">발송 기준 보기</button></div></div>
+      <ul id="smsGuide" hidden style="margin:8px 0 0;padding-left:18px;line-height:1.7;max-width:65ch">
+        <li>🎉 <b>출고 감사</b> — 차량 등록일 3일 뒤 (등록일이 없으면 출고일 3일 뒤)</li>
+        <li>💬 <b>안부 인사</b> — 출고 후 1·3·6개월, 1·2·3·4·5년 (계절·차종·경과 기간에 맞춰 문구가 매번 달라져요)</li>
+        <li>📅 <b>보험 만기</b> — 만기 60일·30일 전 (현금·할부·<b>리스</b> 고객 · <b>렌트 고객은 제외</b>)</li>
+        <li>🔑 <b>렌트·리스 만기</b> — 만기 4개월·3개월 전 (반납·인수·재계약 안내) · 차장님 캘린더에는 <b>만기 4개월+1주 전</b>(고객 문자 나가기 전에 미리 확인)과 <b>만기 1개월 전</b>(최종 확인)에 일정이 자동으로 잡혀요</li>
+        <li>💌 <b>명절·기념일</b> — 설·추석(연휴 이틀 전), 크리스마스(12/24), 새해(12/31) · 하루 40명이 넘으면 전날로 나눠 보내요</li>
+        <li>🚗 <b>BMW 출고고객</b> — 설·추석 + 연말연시 인사 1번(크리스마스·새해 통합) + 6개월마다 안부(2026년 11월부터, 명절 앞뒤 30일은 건너뜀) · 차 얘기 없는 BMW 전용 문구 · 1인당 1년 최대 5통</li>
+        <li>📨 <b>콜백</b> — 부재중·거절·상담 통화 후 (자동 발송이 꺼져 있어도 나가요)</li>
+      </ul>
+      <div id="moBox" hidden style="margin-top:10px;display:flex;flex-direction:column;gap:8px;max-width:640px">
+        <div class="meta">본폰 광고 문자 끝 <b>무료수신거부 링크</b>로 거부한 번호와 여기서 직접 넣은 번호예요. 이 번호로는 본폰 자동 문자·광고 문자가 나가지 않아요 (콜백 문자는 그대로).</div>
+        <div style="display:flex;gap:6px"><input id="moIn" type="tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000 (전화로 거부한 고객 등)" style="flex:1;min-width:0;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)"><button class="btn" id="moAdd" type="button">제외 추가</button></div>
+        <div id="moList" style="display:flex;flex-direction:column;gap:2px"><div class="meta">불러오는 중…</div></div>
+      </div>
+    </div>
     <div class="smshead">
-      <div style="display:flex;flex-direction:column;gap:4px;min-width:0"><div class="meta" id="smsPhone">불러오는 중…</div><div class="confirm" id="smsAskOn" hidden>켜면 보낼 시각이 지난 문자 <b id="smsAskN">0</b>건이 바로 나가요. 오른쪽 버튼을 한 번 더 누르면 켜져요. <button class="btn ghost" type="button" id="smsAskCancel">취소</button></div><div class="meta" id="smsOffNote" hidden>지금은 <b>꺼져 있어서</b> 목록만 만들어지고 실제로 나가진 않아요. 목록을 확인하고 켜 주세요.</div></div>
+      <div style="display:flex;flex-direction:column;gap:4px;min-width:0"><div class="meta" id="smsPhone">불러오는 중…</div><div class="confirm" id="smsAskOn" hidden>켜면 보낼 시각이 지난 문자 <b id="smsAskN">0</b>건이 바로 나가요. 오른쪽 버튼을 한 번 더 누르면 켜져요. <button class="btn ghost" type="button" id="smsAskCancel">취소</button></div><div class="meta" id="smsPhNote" hidden></div><div class="meta" id="smsOffNote" hidden>지금은 <b>꺼져 있어서</b> 목록만 만들어지고 실제로 나가진 않아요. 목록을 확인하고 켜 주세요.</div></div>
       <div class="actions"><button class="btn" id="smsTest" type="button">내 폰으로 테스트</button><button class="btn" id="smsRefresh" type="button">새로고침</button><button class="btn" id="smsSwitch" type="button" aria-pressed="false" disabled>자동 발송 꺼짐</button></div>
     </div>
-    <div class="optbox" id="optBox"><label for="optIn"><b>📵 무료수신거부 번호</b> <span class="meta">자동 문자(출고 감사·안부·보험·명절·BMW) 앞에 <b>(광고)</b>, 끝에 <b>무료수신거부 번호</b>가 자동으로 붙어요. 콜백 문자에는 안 붙어요.</span></label>
+    <div class="optbox" id="optBox" hidden><label for="optIn"><b>📵 무료수신거부 번호</b> <span class="meta">자동 문자(출고 감사·안부·보험·명절·BMW) 앞에 <b>(광고)</b>, 끝에 <b>무료수신거부 번호</b>가 자동으로 붙어요. 콜백 문자에는 안 붙어요.</span></label>
       <div class="optrow"><input id="optIn" type="tel" inputmode="tel" placeholder="080-000-0000" autocomplete="off"><button class="btn primary" type="button" id="optSave">저장</button></div>
       <div class="sm-err" id="optWarn" hidden>⚠ 수신거부 번호를 넣어야 자동 문자가 나가요. 넣기 전까지 자동 문자는 목록에서 기다려요 (콜백·테스트 문자는 그대로 나가요).</div></div>
     <section class="holbox" id="cbBox">
@@ -583,7 +641,7 @@ label.full{grid-column:1/-1}
     <section class="holbox">
       <div class="hol-top"><button class="fold" type="button" data-fold="hol" aria-expanded="false" aria-controls="holBody"><span class="chev" aria-hidden="true">▸</span><b>💌 명절·기념일 인사</b><span class="meta" id="holSum"></span></button></div>
       <div id="holBody" class="fold-body" hidden>
-        <span class="meta">출고 고객 전체에게 이름과 차종을 넣어 한 명씩 보내요. 발송 7일 전부터 아래 목록에 올라오니, 빼고 싶은 분은 그때 "보내지 않기"를 누르면 돼요.</span>
+        <span class="meta">현대 출고 고객은 이름·차종을 넣은 문구로, BMW 출고 고객은 차 얘기 없는 BMW 전용 문구로 한 명씩 보내요. 발송 7일 전부터 아래 목록에 올라오니, 빼고 싶은 분은 그때 "보내지 않기"를 누르면 돼요.</span>
         <div id="holList"></div>
       </div>
     </section>
@@ -593,24 +651,73 @@ label.full{grid-column:1/-1}
       <button class="stat" type="button" data-sf="sent"><div class="k">보낸 문자 (30일)</div><div class="v" id="sSent">–</div></button>
       <button class="stat" type="button" data-sf="fail"><div class="k">실패</div><div class="v" id="sFail">–</div></button>
     </div>
+    <div class="pc-chips" id="smsBrand" role="group" aria-label="고객 구분"><button type="button" data-sbr="all" aria-pressed="true">전체</button><button type="button" data-sbr="c" aria-pressed="false">현대</button><button type="button" data-sbr="b" aria-pressed="false">BMW</button></div>
     <div id="smsList" class="group"></div>
     <div class="actions" style="justify-content:space-between;align-items:center"><div id="smsOffList" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"></div><button class="btn ghost" type="button" data-sf="off">보내지 않기로 한 문자 보기</button></div>
   </div>
 
+  <div id="viewSecond" class="view" hidden>
+    <p class="lead">세컨폰(KT엠모바일) <b>차부자 문자</b> 앱이 매일 오후 2시 전에 이 설정을 받아서 단체문자를 보내요. 여기서는 <b>보낼지 말지</b>와 <b>문자 내용</b>만 정하면 돼요.</p>
+    <div class="notice" id="scNotice" hidden></div>
+    <section class="sc-card">
+      <div class="sc-row"><div style="min-width:0"><h3>매일 자동 발송</h3><div class="meta" id="scSwNote">불러오는 중…</div></div>
+        <button class="sc-sw" id="scSw" type="button" aria-pressed="false" disabled>–</button></div>
+      <div class="meta" id="scApp"></div>
+      <div class="sc-stats">
+        <div class="sc-stat"><div class="k">오늘 보낸 단체문자</div><div class="v" id="scToday">–</div></div>
+        <div class="sc-stat"><div class="k">이번 달 받은 고객</div><div class="v" id="scMonth">–</div></div>
+        <div class="sc-stat"><div class="k">발송 대상</div><div class="v" id="scTargets">–</div></div>
+      </div>
+      <div class="meta" id="scLast"></div>
+    </section>
+    <section class="sc-card">
+      <div class="sc-row"><h3>🚫 수신거부한 고객</h3><span class="meta" id="scOptN"></span></div>
+      <div class="meta">문자 끝 <b>링크</b>로 거부한 번호, 세컨폰에 <b>'거부'라고 답장</b>한 번호, 여기서 <b>직접 추가</b>한 번호가 모두 모여요. 세컨폰은 이 번호들에게 다시 보내지 않고, 구글 주소록에 '세컨폰 제외' 라벨을 붙여요 (번호는 지우지 않아요).</div>
+      <div class="sc-row" style="gap:6px"><input id="scOptIn" type="tel" inputmode="tel" autocomplete="off" maxlength="13" placeholder="010-0000-0000 (전화로 거부한 고객 등)" style="flex:1;min-width:0;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)"><button class="btn" id="scOptAdd" type="button">제외 추가</button></div>
+      <div id="scOptList" style="display:flex;flex-direction:column;gap:4px"></div>
+    </section>
+    <section class="sc-card">
+      <div class="sc-row"><h3>보낼 문자 종류</h3>
+        <div class="sc-seg" role="group" aria-label="문자 종류"><button type="button" data-sck="안부" aria-pressed="true">💬 안부</button><button type="button" data-sck="혜택" aria-pressed="false">🎁 혜택</button></div></div>
+      <div class="meta" id="scKindNote"></div>
+    </section>
+    <section class="sc-card">
+      <div class="sc-row"><h3>📅 쉬는 날</h3><span class="meta" id="scDayNow"></span></div>
+      <div class="meta">주말·공휴일엔 보내지 않아요. 단 <b>새해·설·추석·크리스마스</b> 인사 기간엔 주말·공휴일이어도 아래 <b>명절 인사 문구</b>로 보내요 (크리스마스 12/23~25 · 새해 12/30~1/1 · 설·추석은 연휴 3일 전부터 연휴 끝날까지). 본폰 명절 인사도 주말·공휴일과 상관없이 나가고, 본폰의 출고 감사·안부·보험 문자는 다음 평일에 나가요.</div>
+      <div class="meta" id="scDayNext"></div>
+    </section>
+    <section class="sc-card">
+      <h3>문자 내용</h3>
+      <ul class="sc-tips"><li>문구 여러 개를 <b>---</b> 한 줄로 나누면 고객마다 돌아가며 다른 문구가 나가요.</li><li>고객 이름은 넣지 않아요. 문구에 <b>{이름}</b>을 써도 그 부분은 빼고 보내요.</li><li>한글 70자를 넘으면 장문(LMS)으로 나가요.</li><li>안부·혜택 모두 맨 앞 <b>(광고)</b>, 끝 <b>무료수신거부 링크</b>는 앱이 자동으로 붙여요 (문구에 쓰지 마세요).</li></ul>
+      <label for="scHello">💬 안부 문구 <span class="sc-tag" id="scTagH"></span></label><textarea id="scHello" rows="10"></textarea>
+      <label for="scPromo">🎁 혜택 문구 <span class="sc-tag" id="scTagP"></span></label><textarea id="scPromo" rows="8"></textarea>
+      <label for="scG1">🎍 새해 인사 <span class="sc-tag" id="scTagG1"></span></label><textarea id="scG1" rows="6"></textarea>
+      <label for="scG2">🧧 설날 인사 <span class="sc-tag" id="scTagG2"></span></label><textarea id="scG2" rows="6"></textarea>
+      <label for="scG3">🌕 추석 인사 <span class="sc-tag" id="scTagG3"></span></label><textarea id="scG3" rows="6"></textarea>
+      <label for="scG4">🎄 크리스마스 인사 <span class="sc-tag" id="scTagG4"></span></label><textarea id="scG4" rows="6"></textarea>
+      <label for="scSign">✍️ 서명 (모든 문자 끝에 붙어요)</label><textarea id="scSign" rows="3"></textarea>
+    </section>
+    <section class="sc-card">
+      <div class="sc-row"><h3>미리보기</h3><span class="meta" id="scPvMeta"></span></div>
+      <div class="sc-pv" id="scPv"></div>
+    </section>
+    <div class="sc-bar"><span class="meta" id="scDirty"></span><button class="btn" id="scRevert" type="button" disabled>되돌리기</button><button class="btn primary" id="scSave" type="button" disabled>저장</button></div>
+  </div>
+
   <div id="viewBmw" class="view" hidden>
     <div class="ledger-top"><b>출고 고객(BMW) <span class="meta" style="font-size:14px;font-weight:400">· <span id="bmwTotal">–</span>명</span></b><div class="actions"><button class="btn" id="bmwPasteBtn" type="button">여러 명 붙여넣기</button><button class="btn primary" id="bmwAdd" type="button">+ 고객 추가</button></div></div>
-    <p class="lead">BMW 근무 시절 출고 고객 명단이에요. 자동 문자는 <b>명절·새해·크리스마스 인사</b>와 <b>3개월마다 안부</b>만 나가요(출고일 기준, 출고일이 없으면 등록한 날 기준). 안부 날짜가 명절 인사와 7일 안쪽으로 겹치면 그 안부는 건너뛰어요.</p>
+    <p class="lead">BMW 근무 시절 출고 고객 명단이에요. 자동 문자는 <b>명절·새해·크리스마스 인사</b>와 <b>6개월마다 안부</b>만 나가요(출고일 기준, 출고일이 없으면 등록한 날 기준 · 2026년 11월부터 시작). 크리스마스·새해는 <b>연말연시 인사 한 번</b>으로 합쳐서 보내고, 안부 날짜가 명절 인사와 30일 안쪽으로 겹치면 그 안부는 건너뛰어요.</p>
     <section class="exbox" id="bmwPaste" hidden>
       <div class="ex-head"><b>여러 명 붙여넣기</b><span class="meta">한 줄에 한 명씩: 이름, 전화번호, 차종, 출고일 (쉼표나 탭으로 구분, 엑셀에서 복사해 붙여도 돼요)</span></div>
       <textarea id="bmwPasteTa" rows="6" placeholder="홍길동, 010-1234-5678, BMW 520i, 2021-05-03&#10;김영희, 010-2222-3333, X5"></textarea>
       <div class="actions"><button class="btn primary" id="bmwPasteSave" type="button">넣기</button></div>
     </section>
     <section class="holbox">
-      <div class="hol-top"><div style="min-width:0"><b>💬 3개월마다 안부 문자</b><div class="meta">BMW 고객 전용 문구 · 오후 2시 발송 · 시점 3일 전부터 자동 문자 탭 목록에 올라와요</div></div>
+      <div class="hol-top"><div style="min-width:0"><b>💬 6개월마다 안부 문자</b><div class="meta">BMW 고객 전용 문구 · 오후 2시 발송 · 시점 3일 전부터 자동 문자 탭 목록에 올라와요</div></div>
         <div class="tools"><button class="check" type="button" id="bmwTplBtn">문구 보기</button><button class="check" type="button" id="bmwCareOn" aria-pressed="true">켜짐</button></div></div>
       <div id="bmwTplBody" class="fold-body" hidden>
         <textarea class="sm-ta" id="bmwTa" rows="12"></textarea>
-        <div class="hint">{이름} → "홍길동 고객님", {차종} → 고객 차종 으로 바뀌어 들어가요.</div>
+        <div class="hint" id="bmwTaHint"></div>
         <div class="tools"><button class="btn primary" type="button" id="bmwTplSave">문구 저장</button><button class="btn ghost" type="button" id="bmwTplReset">기본 문구로</button></div>
       </div>
     </section>
@@ -772,7 +879,8 @@ label.full{grid-column:1/-1}
 
   <div id="viewLedger" class="view" hidden>
   <div class="ledger-top"><b>출고 고객(현대)</b><button class="btn primary" id="addBtn" type="button">+ 출고 고객 등록</button></div>
-  <div class="stats">
+  <div class="stats four">
+    <button class="stat warn" type="button" id="statPend" aria-pressed="false"><div class="k">출고 대기 (미배정)</div><div class="v" id="vPend">–</div></button>
     <button class="stat" type="button" id="statAll"><div class="k">전체 출고</div><div class="v" id="vAll">–</div></button>
     <button class="stat" type="button" id="statMonth"><div class="k">이번 달 출고</div><div class="v" id="vMonth">–</div></button>
     <button class="stat warn" type="button" id="statIns"><div class="k">60일 내 보험만료</div><div class="v" id="vIns">–</div></button>
@@ -809,9 +917,13 @@ label.full{grid-column:1/-1}
       <fieldset>
         <legend>고객</legend>
         <label>고객명<input id="f_name" required></label>
-        <label>연락처<input id="f_phone" inputmode="tel"></label>
+        <label>호칭<input id="f_honor" placeholder="예: 회장님 (비우면 고객님)"></label>
+        <label class="full" id="honorWrap" style="margin-top:-4px"><span class="meta" style="font-size:12px;font-weight:400;display:flex;flex-wrap:wrap;gap:4px"><button class="copy" type="button" data-hn="회장님">회장님</button> <button class="copy" type="button" data-hn="대표님">대표님</button> <button class="copy" type="button" data-hn="사장님">사장님</button> <button class="copy" type="button" data-hn="고객님">고객님</button> <button class="copy" type="button" data-hn="세무사님">세무사님</button> <button class="copy" type="button" data-hn="원장님">원장님</button> <button class="copy" type="button" data-hn="선생님">선생님</button> <button class="copy" type="button" data-hn="교수님">교수님</button> <button class="copy" type="button" data-hn="이사님">이사님</button> <button class="copy" type="button" data-hn="변호사님">변호사님</button></span></label>
+        <label class="full">연락처<input id="f_phone" inputmode="tel"></label>
+        <div class="full" id="xrWrap" style="grid-column:1/-1;display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:13px;color:var(--muted)">추가 수신자 <span style="font-size:12px">(비서·가족 등 — 자동 문자가 같이 나가요)</span></span><button class="copy" type="button" id="xrAdd">+ 추가</button></div><div id="xrRows" style="display:flex;flex-direction:column;gap:6px"></div></div>
         <label class="full">구분<input id="f_referrer" placeholder="예: 성훈 소개, BMW 출고고객 (여러 개는 쉼표로)"></label>
         <label class="full">구매 방식<input id="f_payment" placeholder="현금 / 할부 / 리스 / 렌트 · 금융사"></label>
+        <label class="full" id="rentEndWrap" hidden><span id="rentEndLbl">렌트 만기일</span><input id="f_rentEnd" type="date"><span class="meta" style="font-size:12px;font-weight:400">출고일부터 <button class="copy" type="button" data-rm="36">36개월</button> <button class="copy" type="button" data-rm="48">48개월</button> <button class="copy" type="button" data-rm="60">60개월</button> · 만기 4·3개월 전 안내 문자가 나가요 (렌트는 보험 연락 없음, 리스는 보험 연락도 그대로)</span></label>
       </fieldset>
 
       <fieldset>
@@ -876,9 +988,9 @@ label.full{grid-column:1/-1}
 
 <script>
 (function(){
-const F = ["name","phone","referrer","payment","model","trim","options","extColor","intColor","vin","deliveredAt","registeredAt","insuranceStart","plate","tint","blackbox","ppf","coating","hipass","mat","etcWork","memo"];
+const F = ["name","honor","phone","referrer","payment","model","trim","options","extColor","intColor","vin","deliveredAt","registeredAt","insuranceStart","plate","tint","blackbox","ppf","coating","hipass","mat","etcWork","memo","rentEnd"];
 const WORKS = [["tint","선팅"],["blackbox","블랙박스"],["ppf","PPF"],["coating","유리막"],["hipass","하이패스"],["mat","용품"],["etcWork","기타"]];
-const DATES = ["deliveredAt","registeredAt","insuranceStart"];
+const DATES = ["deliveredAt","registeredAt","insuranceStart","rentEnd"];
 const MONEY = [["commission","판매수당"],["finance","금융수수료"],["insFee","보험수수료"],["usedCar","중고차"],["etcIncome","기타(작업, 등록)"],["expense","작업비"]];
 let unlocked = false;
 function parseMoney(v){
@@ -933,8 +1045,9 @@ function nextExpiry(s){
   return {str:t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate()), days:Math.round((t-now)/86400000)};
 }
 function contactOf(r,ex){ return (r.insContact && ex && r.insContact[ex.str]) || {}; }
+const insExp=r=>(isRent(r)||r.smsOff)?null:nextExpiry(r.insuranceStart); // 렌트·자동문자 제외 고객은 보험 만료 목록에서 빠짐
 function needsCall(r){
-  const ex=nextExpiry(r.insuranceStart); if(!ex || ex.days>60) return false;
+  const ex=insExp(r); if(!ex || ex.days>60) return false;
   const c=contactOf(r,ex);
   return ex.days<=30 ? !c.d30 : !c.d60;
 }
@@ -988,7 +1101,9 @@ function buildYearOptions(){
 }
 $("month").innerHTML='<option value="">전체 월</option>'+Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}월</option>`).join("");
 
+let pendOnly=false;
 function filtered(){
+  if(pendOnly){ const q=$("q").value.trim().toLowerCase().replace(/-/g,""); return all.filter(r=>!r.deliveredAt && !r.isExample && (!q || q.split(/\s+/).every(t=>F.map(k=>r[k]||"").join(" ").toLowerCase().replace(/-/g,"").includes(t)))).sort((a,b)=>String(a.contractedAt||a.createdAt||"").localeCompare(String(b.contractedAt||b.createdAt||""))); }
   const q=$("q").value.trim().toLowerCase().replace(/-/g,""), basis=$("basis").value, y=$("year").value, mo=$("month").value;
   return all.filter(r=>{
     const v=r[basis]||"";
@@ -1001,14 +1116,29 @@ function filtered(){
   }).sort((a,b)=> (!a[basis]&&b[basis]?-1:a[basis]&&!b[basis]?1:0) || (b[basis]||"").localeCompare(a[basis]||"") || String(b.contractedAt||b.createdAt||"").localeCompare(String(a.contractedAt||a.createdAt||"")));
 }
 
+// 자동 문자 대상/제외 토글 (현대·BMW 목록에서 바로)
+function smsTglHTML(pre,r){
+  const off=!!r.smsOff;
+  return `<button type="button" class="smst${off?" off":""}" data-smst="${pre}:${esc(r.id)}" aria-pressed="${off?"false":"true"}" title="${off?"눌러서 자동 문자 다시 보내기":"눌러서 자동 문자에서 빼기"}">${off?"📵 자동문자 제외":"💬 자동문자 대상"}</button>`;
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-smst]"); if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const k=b.dataset.smst, c=smsKeyCol(k), id=k.slice(2); if(!c) return;
+  const r=(k[0]==="b"?bmw:all).find(x=>x.id===id); if(!r) return;
+  const off=!r.smsOff; b.disabled=true;
+  try{ await c.doc(id).update({smsOff:off}); r.smsOff=off; b.outerHTML=smsTglHTML(k[0],r); toast(off?`${r.name||"고객"}님 자동 문자에서 뺐어요. 예약된 문자도 취소돼요.`:`${r.name||"고객"}님 자동 문자를 다시 보내요.`); smsScheduleSync(500); }
+  catch(_){ toast("저장하지 못했어요."); b.disabled=false; }
+},true);
 function rowHTML(r){
-  const ex=nextExpiry(r.insuranceStart);
+  const ex=insExp(r);
   const insBadge = ex && ex.days<=60 ? `<span class="badge warn">D-${ex.days}</span>` : "";
   const works = WORKS.filter(([k])=>r[k]).map(([k,l])=>`<span class="chip"><em>${l}</em>${esc(r[k])}</span>`).join("");
   const colors=[r.extColor&&("외장 "+r.extColor), r.intColor&&("내장 "+r.intColor)].filter(Boolean).map(esc).join(" · ");
   return `<article class="row">
-    <div class="who"><b>${esc(r.name||"(이름 없음)")}</b>${pTagBadges(r.referrer)}${r.isExample?'<span class="badge ex">예시</span>':""}
+    <div class="who"><b>${nmH(r)}</b>${pTagBadges(r.referrer)}${r.isExample?'<span class="badge ex">예시</span>':""}
       ${r.phone?`<div class="phone mono">${esc(r.phone)} <button class="copy" type="button" data-copy="${esc(r.phone)}">복사</button></div>`:""}
+      ${(Array.isArray(r.extra)?r.extra:[]).filter(x=>x&&(x.name||x.phone)).map(x=>`<div class="xr" style="margin-top:6px;padding-left:8px;border-left:2px solid var(--line)"><b style="font-size:14.5px">${esc(x.name||"")}</b>${x.honor?` <span class="hon">${esc(x.honor)}</span>`:""}${x.phone?`<div class="phone mono">${esc(x.phone)} <button class="copy" type="button" data-copy="${esc(x.phone)}">복사</button></div>`:""}</div>`).join("")}
       ${r.payment?`<div class="meta">${esc(r.payment)}</div>`:""}
     </div>
     <div class="carcol"><div class="car">${esc([r.model,r.trim].filter(Boolean).join(" ")||"차종 미입력")}${r.plate?` <span class="meta mono">${esc(r.plate)}</span>`:""}</div>
@@ -1018,7 +1148,7 @@ function rowHTML(r){
       ${works?`<div class="chips">${works}</div>`:""}
     </div>
     <div class="datecol dates"><span>출고</span><span class="mono">${fmt(r.deliveredAt)}</span><span>등록</span><span class="mono">${fmt(r.registeredAt)}</span><span>보험시행</span><span class="mono">${fmt(r.insuranceStart)}</span><span>보험만료</span><span class="mono">${ex?fmt(ex.str):"–"}${insBadge}</span></div>
-    <div class="edit"><button class="btn" type="button" data-edit="${esc(r.id)}">수정</button></div>
+    <div class="edit" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${r.isExample?"":smsTglHTML("c",r)}<button class="btn" type="button" data-edit="${esc(r.id)}">수정</button></div>
     ${unlocked?moneyHTML(r):""}
     ${r.memo?`<div class="memo clamp"><div class="mt">${esc(r.memo)}</div><button type="button" class="mmore" hidden>더보기 ▾</button></div>`:""}
     ${r.prospectId?(()=>{const pp=prospects.find(x=>x.id===r.prospectId);return `<div class="memo" style="white-space:normal"><button class="check" type="button" data-phist="${esc(r.prospectId)}">📞 상담 히스토리 ${pp?(pp.logs||[]).length:0}건 보기</button>${r.contractedAt?` <span class="meta">계약 <span class="mono">${fmt(r.contractedAt)}</span></span>`:""}</div>`})():""}
@@ -1034,8 +1164,10 @@ function render(){
   buildYearOptions();
   const now=new Date(), ym=now.getFullYear()+"-"+pad(now.getMonth()+1);
   $("vAll").textContent=all.length;
+  $("vPend").textContent=all.filter(r=>!r.deliveredAt&&!r.isExample).length;
+  $("statPend").classList.toggle("on",pendOnly); $("statPend").setAttribute("aria-pressed",String(pendOnly));
   $("vMonth").textContent=all.filter(r=>(r.deliveredAt||"").startsWith(ym)).length;
-  const soon=all.filter(r=>{const e=nextExpiry(r.insuranceStart);return e&&e.days<=60;}).length;
+  const soon=all.filter(r=>{const e=insExp(r);return e&&e.days<=60;}).length;
   $("vIns").textContent=soon;
   const need=all.filter(r=>needsCall(r)).length;
   $("tabBadge").textContent=need; $("tabBadge").hidden=!need;
@@ -1059,7 +1191,7 @@ function render(){
 function openForm(r){
   editingId = r ? r.id : null; editingCreated = r ? (r.createdAt||null) : null; editingContact = r ? (r.insContact||null) : null; editingExample = !!(r && r.isExample);
   $("formTitle").textContent = r ? "출고 고객 수정" : "출고 고객 등록";
-  F.forEach(k=>{ $("f_"+k).value = r ? (r[k]||"") : ""; });
+  F.forEach(k=>{ $("f_"+k).value = r ? (r[k]||"") : ""; }); exFill(r&&Array.isArray(r.extra)?r.extra:[]); rentShow();
   MONEY.forEach(([k])=>{ $("m_"+k).value = r && typeof r[k]==="number" ? won(r[k]) : ""; });
   $("m_profitMemo").value = r ? (r.profitMemo||"") : "";
   $("profitSet").hidden = !unlocked;
@@ -1078,13 +1210,76 @@ $("parseBtn").onclick=()=>{
   if(!$("f_insuranceStart").value && $("f_registeredAt").value) $("f_insuranceStart").value=$("f_registeredAt").value;
   toast(n+"개 항목을 채웠어요. 확인 후 저장하세요.");
 };
+// 렌트 만기 알림 일정 (나한테): 첫 안내 문자 1주 전 + 만기 1개월 전 → 관리 시스템 캘린더 + 구글 캘린더
+async function rentEventSync(id,r){
+  if(!pevcol) return;
+  const want=[]; const ri=rentInfo(r);
+  if(ri){
+    want.push({k:"pre", date:smsAddDays(ri.steps[0].date,-7), memo:`${termName(r)} 만기 ${fmt(ri.end)} (${r.payment||termName(r)}) — 4개월 전 안내 문자 ${fmt(ri.steps[0].date)} 발송 예정, 반납·인수·재계약 상담 준비`});
+    want.push({k:"m1", date:dstr(addMonths(ri.end,-1)), memo:`${termName(r)} 만기 ${fmt(ri.end)} 한 달 전 — 반납·인수·재계약 최종 확인`});
+  }
+  for(const k of ["pre","m1"]){
+    const eid="rent-"+id+"-"+k, prev=pevents.find(e=>e.id===eid), w=want.find(x=>x.k===k);
+    try{
+      if(!w){ if(prev){ await pevcol.doc(eid).delete(); if(prev.gcalId) gDel(prev.gcalId); } continue; }
+      const title=pBarLabel({name:r.name,car:r.model});
+      if(prev && prev.date===w.date && prev.title===title && prev.memo===w.memo) continue;
+      const now=new Date().toISOString();
+      const data={date:w.date,time:"",title,memo:w.memo,cat:"call",cust:"c:"+id,repeat:"",done:prev?!!prev.done:false,createdAt:prev?prev.createdAt:now,updatedAt:now};
+      if(prev && prev.gcalId) data.gcalId=prev.gcalId;
+      await pevcol.doc(eid).set(data); gSyncEvent(eid,data,prev);
+    }catch(_){}
+  }
+}
+const isRent=r=>/렌트/.test((r&&r.payment)||"");
+const isTerm=r=>/렌트|리스/.test((r&&r.payment)||"");
+const termName=r=>/렌트/.test((r&&r.payment)||"")?"렌트":"리스";
+function rentShow(){ const v=$("f_payment").value; $("rentEndWrap").hidden=!/렌트|리스/.test(v); $("rentEndLbl").textContent=/렌트/.test(v)?"렌트 만기일":"리스 만기일"; }
+$("f_payment").addEventListener("input",rentShow);
+function exRowHTML(x){ x=x||{}; return `<div class="exrow" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.2fr) auto;gap:6px"><input data-ex="name" placeholder="이름" value="${esc(x.name||"")}"><input data-ex="honor" placeholder="호칭 (예: 실장님)" value="${esc(x.honor||"")}"><input data-ex="phone" inputmode="tel" placeholder="010-0000-0000" value="${esc(x.phone||"")}"><button class="copy" type="button" data-exdel title="삭제">✕</button></div>`; }
+function exFill(list){ $("xrRows").innerHTML=(list||[]).map(exRowHTML).join(""); }
+function exRead(){ return [...$("xrRows").querySelectorAll(".exrow")].map(el=>{ const g=k=>el.querySelector(`[data-ex="${k}"]`).value.trim(); return {name:g("name"),honor:g("honor"),phone:g("phone")}; }).filter(x=>x.name||x.phone); }
+$("xrAdd").onclick=e=>{ e.preventDefault(); $("xrRows").insertAdjacentHTML("beforeend",exRowHTML()); const l=$("xrRows").lastElementChild; if(l) l.querySelector("input").focus(); };
+$("xrRows").addEventListener("click",e=>{ const b=e.target.closest("[data-exdel]"); if(!b) return; e.preventDefault(); b.closest(".exrow").remove(); });
+$("honorWrap").addEventListener("click",e=>{ const b=e.target.closest("[data-hn]"); if(!b) return; e.preventDefault(); const f=$("f_honor"); f.value = f.value===b.dataset.hn ? "" : b.dataset.hn; });
+$("rentEndWrap").addEventListener("click",e=>{ const b=e.target.closest("[data-rm]"); if(!b) return; e.preventDefault(); const d=$("f_deliveredAt").value; if(!d){ toast("출고일을 먼저 넣어 주세요."); return; } $("f_rentEnd").value=dstr(addMonths(d,+b.dataset.rm)); });
 $("f_registeredAt").addEventListener("change",()=>{ if(!$("f_insuranceStart").value) $("f_insuranceStart").value=$("f_registeredAt").value; });
 
+// 가망 고객 → 계약 → 출고 단계에서 삭제하면 지우지 않고 한 단계 되돌림
+const stepNow=()=>new Date().toISOString();
+function custLinkedProspect(dc){ return dc&&dc.prospectId&&typeof prospects!=="undefined"?prospects.find(x=>x.id===dc.prospectId):null; }
+async function revertCust(dc){
+  const p=custLinkedProspect(dc); if(!p||!pcol) return null;
+  if(dc.deliveredAt){
+    await col.doc(dc.id).update({deliveredAt:"",updatedAt:stepNow()});
+    await pcol.doc(p.id).update({stage:"계약",updatedAt:stepNow()});
+    return `${p.name||"고객"}님 출고를 취소하고 계약 단계로 돌렸어요.`;
+  }
+  await col.doc(dc.id).delete(); ibPurge("c:"+dc.id);
+  await pcol.doc(p.id).update({stage:"상담 중",customerId:null,updatedAt:stepNow()});
+  return `${p.name||"고객"}님 계약을 취소하고 가망 고객(상담 중)으로 돌렸어요.`;
+}
+async function revertProspect(c){
+  const cu=c.customerId&&col?all.find(r=>r.id===c.customerId):null;
+  if(c.stage==="출고 완료"){
+    if(cu) await col.doc(cu.id).update({deliveredAt:"",updatedAt:stepNow()});
+    await pcol.doc(c.id).update({stage:"계약",updatedAt:stepNow()});
+    return "계약";
+  }
+  if(c.stage==="계약"){
+    if(cu && !cu.deliveredAt){ await col.doc(cu.id).delete(); ibPurge("c:"+cu.id); }
+    await pcol.doc(c.id).update({stage:"상담 중",customerId:null,updatedAt:stepNow()});
+    return "상담 중";
+  }
+  return null;
+}
 $("delWrap").addEventListener("click",async e=>{
-  if(e.target.id==="delBtn"){ $("delWrap").innerHTML=`<span class="confirm">정말 삭제할까요? <button class="btn danger" type="button" id="delYes">삭제</button><button class="btn ghost" type="button" id="delNo">아니요</button></span>`; }
+  if(e.target.id==="delBtn"){ const dc=all.find(x=>x.id===editingId), lp=custLinkedProspect(dc); $("delWrap").innerHTML=`<span class="confirm">${lp?(dc.deliveredAt?"출고를 취소하고 계약 단계로 돌릴까요?":"계약을 취소하고 가망 고객으로 돌릴까요?"):"정말 삭제할까요?"} <button class="btn danger" type="button" id="delYes">${lp?"돌리기":"삭제"}</button><button class="btn ghost" type="button" id="delNo">아니요</button></span>`; }
   else if(e.target.id==="delNo"){ $("delWrap").innerHTML=`<button class="btn danger ghost" type="button" id="delBtn">삭제</button>`; }
   else if(e.target.id==="delYes" && editingId){
-    try{ const did=editingId, dc=all.find(x=>x.id===did); await col.doc(did).delete(); ibPurge("c:"+did); const ne=await delCustEvents("c:"+did,dc&&dc.name); closeForm(); toast(ne?`삭제했어요. 연결된 일정 ${ne}개도 지웠어요.`:"삭제했어요."); }catch(err){ toast("삭제하지 못했어요. 잠시 후 다시 시도해 주세요."); }
+    try{ const did=editingId, dc=all.find(x=>x.id===did);
+      const rv=await revertCust(dc); if(rv){ closeForm(); toast(rv); return; }
+      await col.doc(did).delete(); ibPurge("c:"+did); const ne=await delCustEvents("c:"+did,dc&&dc.name); closeForm(); toast(ne?`삭제했어요. 연결된 일정 ${ne}개도 지웠어요.`:"삭제했어요."); }catch(err){ toast("삭제하지 못했어요. 잠시 후 다시 시도해 주세요."); }
   }
 });
 
@@ -1094,6 +1289,7 @@ $("form").addEventListener("submit",async e=>{
   const prev = editingId ? all.find(x=>x.id===editingId) : null;
   const data = prev ? JSON.parse(JSON.stringify(prev)) : {}; delete data.id;
   F.forEach(k=>{ const v=$("f_"+k).value.trim(); data[k]=v; });
+  { const ex=exRead(); const bad=ex.find(x=>x.phone && !/^01\d{8,9}$/.test(x.phone.replace(/\D/g,""))); if(bad){ toast(`추가 수신자 ${bad.name||""} 번호를 확인해 주세요.`); return; } data.extra=ex; }
   data.vin=data.vin.replace(/\s/g,"").toUpperCase();
   for(const [k,l] of MONEY){ const raw=$("m_"+k).value.trim(); const n=parseMoney(raw); if(raw && n===null){ toast(l+" 금액을 숫자로 적어 주세요. (예: 350000, 35만)"); return; } if(n!==null) data[k]=n; else delete data[k]; }
   const pm=$("m_profitMemo").value.trim(); if(pm) data.profitMemo=pm; else delete data.profitMemo;
@@ -1103,7 +1299,9 @@ $("form").addEventListener("submit",async e=>{
   data.createdAt=editingCreated||data.updatedAt;
   $("saveBtn").disabled=true;
   try{
-    if(editingId) await col.doc(editingId).set(data); else await col.add(data);
+    let sid=editingId;
+    if(editingId) await col.doc(editingId).set(data); else { const ref=await col.add(data); sid=ref&&ref.id; }
+    if(sid) rentEventSync(sid,data);
     closeForm(); toast(editingId?"수정했어요.":"등록했어요.");
   }catch(err){
     toast(err && err.code==="quota_exceeded" ? "저장 공간이 가득 찼어요. 오래된 기록을 정리해 주세요." : "저장하지 못했어요. 잠시 후 다시 시도해 주세요.");
@@ -1119,9 +1317,10 @@ $("list").addEventListener("click",async e=>{
 });
 ["q","year","month"].forEach(id=>$(id).addEventListener("input",render));
 $("basis").addEventListener("change",()=>{ $("year").value=""; render(); });
-$("resetBtn").onclick=()=>{ $("q").value=""; $("year").value=""; $("month").value=""; $("basis").value="deliveredAt"; render(); };
+$("resetBtn").onclick=()=>{ pendOnly=false; $("q").value=""; $("year").value=""; $("month").value=""; $("basis").value="deliveredAt"; render(); };
+$("statPend").onclick=()=>{ pendOnly=!pendOnly; render(); };
 $("statAll").onclick=()=>$("resetBtn").click();
-$("statMonth").onclick=()=>{ $("basis").value="deliveredAt"; buildYearOptions(); const n=new Date(); $("year").value=String(n.getFullYear()); $("month").value=String(n.getMonth()+1); render(); };
+$("statMonth").onclick=()=>{ pendOnly=false; $("basis").value="deliveredAt"; buildYearOptions(); const n=new Date(); $("year").value=String(n.getFullYear()); $("month").value=String(n.getMonth()+1); render(); };
 $("statIns").onclick=()=>showTab("alerts");
 
 // --- 보험 만료 알림
@@ -1130,7 +1329,7 @@ function alertHTML(r){
   const status = need ? `<span class="status need">${urgent?"30일 전 연락 필요":"60일 전 연락 필요"}</span>` : `<span class="status done">연락 완료</span>`;
   const btn=(k,label,due)=>`<button class="check${due?" due":""}" type="button" data-contact="${k}" data-id="${esc(r.id)}" aria-pressed="${c[k]?"true":"false"}">${c[k]?"✓ ":""}${label}${c[k]?`<small>${fmt(c[k]).slice(5)}</small>`:""}</button>`;
   return `<article class="alert${need?" need":""}${urgent?" urgent":""}">
-    <div style="min-width:0"><b style="font-size:16px">${esc(r.name||"(이름 없음)")}</b>${r.isExample?'<span class="badge ex">예시</span>':""}${status}
+    <div style="min-width:0"><b style="font-size:16px">${nmH(r)}</b>${r.isExample?'<span class="badge ex">예시</span>':""}${status}
       <div class="meta">${esc([r.model,r.trim].filter(Boolean).join(" ")||"차종 미입력")}${r.plate?" · "+esc(r.plate):""}</div>
       ${r.phone?`<div class="phone mono">${esc(r.phone)} <button class="copy" type="button" data-copy="${esc(r.phone)}">복사</button></div>`:""}
       <div class="meta">시행 <span class="mono">${fmt(r.insuranceStart)}</span> → 만료 <span class="mono">${fmt(ex.str)}</span></div>
@@ -1144,19 +1343,41 @@ function alertHTML(r){
     </div>
   </article>`;
 }
+// --- 렌트 만기 (렌트 고객은 보험 연락 대신 만기 4개월·3개월 전 안내)
+const RENT_STEPS=[["m4",4],["m3",3]];
+function rentInfo(r){
+  if(!isTerm(r) || !/^\d{4}-\d{2}-\d{2}$/.test(r.rentEnd||"")) return null;
+  const now=new Date(); now.setHours(0,0,0,0); const [y,m,d]=r.rentEnd.split("-").map(Number);
+  const days=Math.round((new Date(y,m-1,d)-now)/86400000), ck=(r.rentContact||{})[r.rentEnd]||{};
+  return {end:r.rentEnd, days, steps:RENT_STEPS.map(([k,n])=>({k,n,date:dstr(addMonths(r.rentEnd,-n)),done:ck[k]||null}))};
+}
+const rentSoon=()=>all.filter(r=>!r.isExample).map(r=>({r,ri:rentInfo(r)})).filter(o=>o.ri&&o.ri.days<=130&&o.ri.days>=-30).sort((a,b)=>a.ri.days-b.ri.days);
+function rentHTML(r,ri){
+  const btn=st=>`<button class="check${!st.done&&st.date<=todayStr()?" due":""}" type="button" data-rcontact="${st.k}" data-id="${esc(r.id)}" aria-pressed="${st.done?"true":"false"}">${st.done?"✓ ":""}${st.n}개월 전 안내<small>${st.done?fmt(st.done).slice(5):fmt(st.date).slice(5)}</small></button>`;
+  return `<article class="alert${ri.days<=120?" need":""}">
+    <div style="min-width:0"><b style="font-size:16px">${nmH(r)}</b><span class="status need">${termName(r)} 만기</span>
+      <div class="meta">${esc([r.model,r.trim].filter(Boolean).join(" ")||"차종 미입력")}${r.plate?" · "+esc(r.plate):""} · ${esc(r.payment)}</div>
+      ${r.phone?`<div class="phone mono">${esc(r.phone)} <button class="copy" type="button" data-copy="${esc(r.phone)}">복사</button></div>`:""}
+      <div class="meta">출고 <span class="mono">${fmt(r.deliveredAt)}</span> → 만기 <span class="mono">${fmt(ri.end)}</span> · 안내 문자는 자동으로 나가요</div>
+    </div>
+    <div class="dday">${ri.days>=0?"D-"+ri.days:"만기 지남"}<small>${ri.days>=0?"만기까지":fmt(ri.end)}</small></div>
+    <div class="tools">${ri.steps.map(btn).join("")}<button class="btn ghost" type="button" data-edit="${esc(r.id)}">고객 정보</button></div>
+  </article>`;
+}
 function renderAlerts(){
   const box=$("alertList"); if(!box) return;
-  const items=all.map(r=>({r,ex:nextExpiry(r.insuranceStart)})).filter(o=>o.ex&&o.ex.days<=60).sort((a,b)=>a.ex.days-b.ex.days);
+  const rents=rentSoon(), rentSec=loaded&&rents.length?`<section class="group"><h2><b>렌트·리스 만기</b> ${rents.length}명 · 만기 4개월 전·3개월 전 안내 문자</h2>${rents.map(o=>rentHTML(o.r,o.ri)).join("")}</section>`:"";
+  const items=all.map(r=>({r,ex:insExp(r)})).filter(o=>o.ex&&o.ex.days<=60).sort((a,b)=>a.ex.days-b.ex.days);
   const need=items.filter(o=>needsCall(o.r));
   $("aAll").textContent=items.length; $("aNeed").textContent=need.length; $("aDone").textContent=items.length-need.length;
   document.querySelectorAll("[data-af]").forEach(b=>b.classList.toggle("on",b.dataset.af===alertFilter));
   if(!loaded){ box.innerHTML=""; return; }
   const shown=items.filter(o=>alertFilter==="all"||(alertFilter==="need")===needsCall(o.r));
-  if(!items.length){ box.innerHTML=`<div class="empty">60일 안에 보험이 만료되는 고객이 없어요.<br>고객을 등록할 때 <b>보험 시행일</b>을 입력하면 여기에 자동으로 나타나요.</div>`; return; }
-  if(!shown.length){ box.innerHTML=`<div class="empty">${alertFilter==="need"?"지금 연락할 고객이 없어요. 모두 챙기셨어요.":"아직 연락 완료한 고객이 없어요."}</div>`; return; }
+  if(!items.length){ box.innerHTML=rentSec+`<div class="empty">60일 안에 보험이 만료되는 고객이 없어요.<br>고객을 등록할 때 <b>보험 시행일</b>을 입력하면 여기에 자동으로 나타나요.</div>`; return; }
+  if(!shown.length){ box.innerHTML=rentSec+`<div class="empty">${alertFilter==="need"?"지금 연락할 고객이 없어요. 모두 챙기셨어요.":"아직 연락 완료한 고객이 없어요."}</div>`; return; }
   const g30=shown.filter(o=>o.ex.days<=30), g60=shown.filter(o=>o.ex.days>30);
   const sec=(t,arr,sub)=>arr.length?`<section class="group"><h2><b>${t}</b> ${arr.length}명 · ${sub}</h2>${arr.map(o=>alertHTML(o.r)).join("")}</section>`:"";
-  box.innerHTML = sec("만료 30일 이내",g30,"30일 전 연락 시점") + sec("만료 31~60일",g60,"60일 전 연락 시점");
+  box.innerHTML = rentSec + sec("만료 30일 이내",g30,"30일 전 연락 시점") + sec("만료 31~60일",g60,"60일 전 연락 시점");
 }
 // --- 안부 인사
 const CARE = [0,1,3,6,12,24,36,48,60];
@@ -1165,10 +1386,15 @@ const careTitle = m => m===0 ? "출고 감사 인사" : careLabel(m)+" 안부";
 function addMonths(s,n){ const [y,m,d]=s.split("-").map(Number); const t=new Date(y,m-1+n,1); const last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate(); t.setDate(Math.min(d,last)); return t; }
 const dstr = t => t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate());
 function careInfo(r){
-  if(!r.deliveredAt || !/^\d{4}-\d{2}-\d{2}$/.test(r.deliveredAt)) return null;
+  if(r.smsOff) return null; // 자동문자 제외 고객은 안부 인사 목록에서 빠짐
+  const okD=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
+  const anchor=okD(r.deliveredAt)?r.deliveredAt:(okD(r.registeredAt)?r.registeredAt:"");
+  if(!anchor) return null;
   const now=new Date(); now.setHours(0,0,0,0);
   const ck=r.careCheck||{};
-  const steps=CARE.map(m=>{ const t=addMonths(r.deliveredAt,m); return {m, key:"m"+m, date:dstr(t), days:Math.round((t-now)/86400000), done:ck["m"+m]||null}; });
+  // 출고 감사 인사: 차량 등록일(없으면 출고일) + 3일
+  const thxBase=okD(r.registeredAt)?r.registeredAt:anchor;
+  const steps=CARE.map(m=>{ const t=m===0?(()=>{ const [y,mo,d]=thxBase.split("-").map(Number); return new Date(y,mo-1,d+3); })():addMonths(anchor,m); return {m, key:"m"+m, date:dstr(t), days:Math.round((t-now)/86400000), done:ck["m"+m]||null}; });
   // 연락 대상: 7일 안으로 다가왔거나 지난 시점 중 가장 최근 것
   let active=null; steps.forEach(st=>{ if(st.days<=7) active=st; });
   steps.forEach(st=>{ st.state = st.done ? "done" : (st===active ? "due" : (st.days<=7 ? "missed" : "future")); });
@@ -1180,32 +1406,114 @@ function careInfo(r){
 // 문자에 넣을 호칭: "고객님"이 두 번 들어가지 않게 정리
 //  "박준하" → "박준하 고객님", "박준하 고객님"·"박준하고객님" → "박준하 고객님", "박준하 고객" → "박준하 고객님",
 //  "김민수 대표님"처럼 이미 다른 호칭이 있으면 그대로
+const honor=r=>String((r&&r.honor)||"").trim();
+const nmH=r=>esc(r.name||"(이름 없음)")+(honor(r)?` <span class="hon">${esc(honor(r))}</span>`:"");
 function msgName(r){
   let n=String(r.name||"").replace(/\(.*?\)/g,"").replace(/\s+/g," ").trim();
   n=n.replace(/(\s*고객님)+$/,"").replace(/\s*고객$/,"").trim();
   // 폰 저장명 형식("@출고 GV80 김송철", "☆출고 520i 홍길동")이면 맨 끝 성함만
   if(/^[☆★@₩]/.test(n)) n=n.split(" ").pop().replace(/^[☆★@₩]/,"");
+  if(honor(r)){ n=n.replace(/\s*(고객님|대표님|회장님|사장님|원장님|선생님|세무사님|교수님|이사님|변호사님)$/,"").trim(); return n ? n+" "+honor(r) : honor(r); }
   if(!n) return "고객님";
   return /님$/.test(n) ? n : n+" 고객님";
 }
 function msgCar(r){ return (r.model||"").replace(/\(.*?\)/g,"").replace(/\s+/g," ").trim() || "차량"; }
-function seasonLine(){
-  const m=new Date().getMonth()+1;
-  if(m>=3&&m<=5) return "요즘 날이 많이 풀렸네요.";
-  if(m>=6&&m<=8) return "요즘 날씨가 많이 덥네요.";
-  if(m>=9&&m<=11) return "요즘 아침저녁으로 제법 쌀쌀해졌네요.";
-  return "요즘 날이 많이 추워졌네요.";
+// --- 문자 문구를 상황(계절·차종·경과 기간)에 맞춰 고르고, 고객·시점마다 다르게 (같은 고객·같은 시점이면 항상 같은 문구)
+function msgSeed(s){ let h=2166136261; s=String(s||""); for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+// 주마다 새로 쓰는 문구 묶음 (sms_settings.phrases, 매주 월요일 점검 때 교체) — 없으면 아래 기본 문구
+let smsPh={};
+const pickBy=(seed,arr,salt)=>arr[msgSeed(seed+"|"+(salt||"")+"|"+(smsPh.week||""))%arr.length];
+function phPool(slot, def){ const a=((smsPh&&smsPh.slots)||{})[slot]; const ok=Array.isArray(a)?a.filter(x=>typeof x==="string"&&x.trim()):[]; return ok.length?ok:def; }
+function phFill(t, v){ return String(t).replace(/\{([^{}\s]+)\}/g,(m,k)=>Object.prototype.hasOwnProperty.call(v,k)?v[k]:m).replace(/\n{3,}/g,"\n\n").trim(); }
+const carVars=(car,extra)=>Object.assign({"차종":car,"차종와":jo(car,"와","과"),"차종은":jo(car,"는","은"),"차종을":jo(car,"를","을")},extra||{});
+function msgHead(seed,n){ const P=phPool("head",null); return P?phFill(pickBy(seed,P,"h"),{"이름":n}):pickBy(seed,MSG_HEAD,"h")(n); }
+const msgAsk=seed=>pickBy(seed,phPool("ask",MSG_ASK),"a");
+const msgClose=seed=>pickBy(seed,phPool("close",MSG_CLOSE),"c");
+const msgMonth=d=>{ const m=/^\d{4}-(\d{2})/.exec(d||""); return m?+m[1]:new Date().getMonth()+1; };
+function carKind(r){ const s=String(r.model||"")+" "+String(r.trim||""); if(/전기|\bEV|일렉트리파이드|아이오닉|ioniq|\bi[3-7X]\b|\biX\d?\b|\biX\b/i.test(s)) return "ev"; if(/하이브리드|HEV|hybrid|\d0e\b|45e\b/i.test(s)) return "hev"; return "ice"; }
+const SEASON_LINES={
+  1:["새해 들어 추위가 매섭네요.","한겨울 추위가 한창이네요."],
+  2:["아직 바람이 꽤 차갑네요.","겨울 끝자락인데도 아침엔 꽤 춥네요."],
+  3:["요즘 날이 조금씩 풀리고 있네요.","봄기운이 슬슬 느껴지는 요즘이에요."],
+  4:["꽃 피는 계절이 왔네요 🌸","요즘 날씨가 참 좋네요."],
+  5:["완연한 봄날씨네요.","가정의 달이라 이래저래 바쁘시죠?"],
+  6:["벌써 낮엔 꽤 덥네요.","곧 장마가 시작된다고 하네요."],
+  7:["장마에 더위까지 겹쳐서 힘드시죠?","본격적으로 더워졌네요."],
+  8:["무더위가 정말 대단하네요.","휴가는 다녀오셨어요?"],
+  9:["아침저녁으로 선선해졌네요.","더위가 한풀 꺾였네요."],
+  10:["단풍 들기 좋은 계절이네요 🍁","요즘 날씨가 나들이하기 딱 좋네요."],
+  11:["아침저녁으로 제법 쌀쌀해졌네요.","벌써 겨울이 성큼 다가온 느낌이에요."],
+  12:["한 해가 벌써 마무리되어 가네요.","날이 부쩍 추워졌네요."]
+};
+function seasonLine(date, seed){ const m=msgMonth(date); return pickBy(seed||"", phPool("season:"+m, SEASON_LINES[m]||SEASON_LINES[10]), "sl"); }
+// 계절 + 차종별로 지금 챙기면 좋은 것 한 줄
+function seasonTip(date, r, seed){
+  const m=msgMonth(date), k=carKind(r);
+  const T={
+    winter: k==="ev"?["겨울엔 주행 가능 거리가 평소보다 줄어들 수 있어요. 출발 전 앱으로 실내 예열해 두시면 배터리도 덜 쓰고 편해요.","추운 날엔 충전 속도가 느려질 수 있으니, 급속충전 전에 내비로 충전소 목적지를 걸어두시면 배터리 예열이 돼서 더 빨라요."]
+          :["날이 추워지면 배터리가 약해지기 쉬워요. 시동이 평소보다 무겁게 걸리면 미루지 마시고 꼭 점검받아 보세요.","겨울엔 타이어 공기압이 자연스럽게 빠져요. 계기판에 경고등이 뜨면 가까운 곳에서 꼭 한 번 채워주세요.","워셔액은 겨울용으로 바꿔두시면 얼지 않아서 좋아요."],
+    spring:["봄엔 황사·미세먼지가 심해서 에어컨 필터 한 번 바꿔주시면 실내 공기가 확 달라져요.","겨울 동안 쌓인 염화칼슘 때문에 하부 세차 한 번 해주시면 부식 예방에 좋아요."],
+    summer:["장마철 전에 와이퍼랑 타이어 마모 상태 한 번 봐주시면 빗길 운전이 훨씬 편해요.","에어컨 켤 때 냄새가 나면 필터 교체 시기예요. 내리기 몇 분 전에 에어컨만 끄고 송풍으로 두시면 냄새가 덜 나요.","한여름엔 차 안이 많이 뜨거워져요. 라이터나 보조배터리, 음료 캔은 차에 두지 않으시는 게 안전해요."],
+    fall: k==="ev"?["나들이 가시기 전에 충전소 위치 미리 확인해 두시면 마음 편하게 다니실 수 있어요."]
+          :["나들이 가시기 전에 타이어 공기압이랑 엔진오일 한 번 확인해 두시면 장거리 운전이 편해요.","일교차가 커지는 때라 아침에 김이 서리면 에어컨을 같이 켜주시면 금방 사라져요."]
+  };
+  const s = m===12||m<=2 ? "winter" : m<=5 ? "spring" : m<=8 ? "summer" : m===11 ? "winter" : "fall";
+  return pickBy(seed||"", phPool(`tip:${s}:${k==="ev"?"ev":"car"}`, T[s]), "tip"+s);
 }
-const MSG_SIGN = "현대자동차 신대치대리점\n이성훈 차장 010-7724-0439";
+const MSG_HEAD=[ (n)=>`안녕하세요 ${n} 😊\n현대·제네시스 이성훈 차장입니다.`, (n)=>`${n}, 안녕하세요!\n현대·제네시스 이성훈 차장이에요 😊`, (n)=>`안녕하세요 ${n}~\n현대·제네시스 이성훈 차장입니다 🙂` ];
+const MSG_ASK=["잘 지내고 계시죠?","별일 없이 잘 지내시죠?","요즘 어떻게 지내세요?"];
+const MSG_CLOSE=["늘 안전운전 하시고 좋은 하루 보내세요!","항상 건강 챙기시고 안전운전 하세요 🙏","오늘도 좋은 하루 되시고, 필요하실 때 언제든 편하게 연락 주세요!"];
+// 받침에 맞춰 조사 붙이기 (팰리세이드와 / 그랜저와 / X5와 / 520d와 / GV80과)
+function jo(w,a,b){ const t=String(w||"").trim(), ch=t.slice(-1), c=ch.charCodeAt(0);
+  let has; if(c>=0xAC00&&c<=0xD7A3) has=(c-0xAC00)%28!==0; else if(/[0-9]/.test(ch)) has="013678".includes(ch); else has=/[lmnr]/i.test(ch);
+  return t+(has?b:a); }
+const CARE_BODY={
+  1:[(c)=>`${c} 출고해 드린 지 벌써 한 달이 됐네요.\n새 차 타보시니 어떠세요? 😄\n\n처음 한두 달은 기능도 낯설고 궁금한 게 많으실 때라 한번 연락드렸어요.\n내비·커넥티드 서비스 연동, 시트·미러 설정처럼 사소한 것도 편하게 물어봐 주세요.\n제가 아는 선에서 바로바로 알려드릴게요!\n\n타시면서 불편하신 점이 있으면 그것도 꼭 말씀해 주시고요 🙏`,
+     (c)=>`${c} 받으신 지 딱 한 달 됐어요 🚗\n이제 조금 손에 익으셨나요?\n\n이맘때 제일 많이 물어보시는 게 블루링크 앱 연동이랑 운전자 프로필 설정이에요.\n해보시다 막히는 부분 있으면 사진 한 장만 보내주셔도 바로 알려드릴게요.\n\n혹시 처음 타보시면서 아쉬운 점 있으셨으면 그것도 편하게 말씀해 주세요 😊`],
+  3:[(c)=>`${c} 출고하신 지 벌써 3개월이 됐어요.\n이제 운전도 손에 많이 익으셨죠? 🚗\n\n이 시기쯤 타이어 공기압 한 번, 선팅·코팅 상태 한 번 봐주시면 좋아요.\n주행하시다 소리나 경고등처럼 신경 쓰이는 게 있으시면\n작은 거라도 미루지 마시고 편하게 연락 주세요.\n가까운 블루핸즈 예약도 제가 도와드릴게요!`,
+     (c)=>`${jo(c,"와","과")} 함께하신 지 어느새 3개월이네요 😊\n\n새 차 길들이는 기간이 지나서 이제부터가 진짜 내 차 같으실 거예요.\n혹시 주행 중에 잡소리나 신경 쓰이는 부분이 생기셨다면\n보증 기간일 때 바로 봐두시는 게 좋아요.\n블루핸즈 예약이 필요하시면 말씀만 주세요!`],
+  6:[(c)=>`${jo(c,"와","과")} 함께하신 지 벌써 반년이 됐네요 😊\n\n주행거리에 따라 엔진오일이나 에어컨 필터 같은 소모품을\n한 번 점검받아 보시면 좋은 시기예요.\n점검 일정 잡기 번거로우시면 말씀만 주세요.\n제가 가까운 곳으로 예약 도와드릴게요!\n\n차 관련해서 궁금하신 건 언제든 편하게 물어봐 주세요 🙏`,
+     (c)=>`${c} 출고해 드린 지 6개월이 지났어요.\n시간 참 빠르죠? 😄\n\n반년 정도 타시면 소모품 점검 한 번 받아두시기 좋은 때예요.\n특히 주행이 많으셨다면 엔진오일 교환 주기도 한 번 확인해 보세요.\n예약 잡기 번거로우시면 제가 대신 알아봐 드릴게요!`],
+  12:[(c)=>`${c} 출고해 드린 지 벌써 1년이 됐어요! 🎉\n그동안 안전하게 잘 타주셔서 정말 감사드려요.\n\n1년이 되면 자동차보험 갱신 시기도 함께 다가와요.\n갱신 전에 보험료 비교나 특약 점검이 필요하시면 제가 꼼꼼히 같이 봐드릴게요.\n1년 점검도 한 번 받아보시면 마음 편하게 타실 수 있어요.\n\n혹시 주변에 차 알아보시는 분 계시면 편하게 소개해 주세요.\n고객님처럼 정성껏 챙겨드리겠습니다 😊`,
+      (c)=>`오늘로 ${jo(c,"와","과")} 함께하신 지 1년이 됐네요 🎉\n1년 동안 믿고 타주셔서 진심으로 감사드려요.\n\n첫 보험 갱신이랑 1년 점검이 겹치는 시기라 한 번에 챙기시면 편하세요.\n보험 비교 견적이나 점검 예약, 필요하신 건 제가 같이 봐드릴게요.\n\n주변에 차 고민하시는 분 계시면 편하게 연결해 주세요 😊`],
+  24:[(c)=>`${jo(c,"와","과")} 함께하신 지 벌써 2년이 됐네요 🚗\n\n이 정도 타시면 타이어 마모, 브레이크 패드, 배터리, 와이퍼 같은 부분을\n한 번씩 봐주시면 좋을 때예요.\n\n점검이나 정비 관련해서 궁금한 거 있으시면 언제든 연락 주세요.\n제가 도와드릴 수 있는 건 최대한 도와드릴게요 🙏`,
+      (c)=>`${c} 출고해 드린 지 2년이 지났어요.\n그동안 별 탈 없이 잘 타고 계시죠? 😊\n\n2년 차엔 타이어·배터리·브레이크 패드처럼 닳는 부품을 한 번 확인해 보시면 좋아요.\n점검받으실 곳이 마땅치 않으시면 제가 가까운 곳 알아봐 드릴게요!`],
+  36:[(c)=>`${c} 출고하신 지 벌써 3년이 됐어요.\n시간 정말 빠르죠? 😊\n\n차량에 따라 기본 보증 기간이 끝나가는 시기라서\n보증 기간 안에 점검 한 번 받아두시면 좋을 것 같아 연락드렸어요.\n혹시 신경 쓰이던 부분이 있으셨다면 이번에 같이 확인해 보세요.\n\n보증 범위나 점검 관련해서 궁금하신 건 편하게 물어봐 주세요!`],
+  48:[(c)=>`${jo(c,"와","과")} 함께하신 지 벌써 4년이 됐네요.\n그동안 잘 타주셔서 감사드려요 😊\n\n요즘 차 잘 굴러가고 있죠?\n혹시 다음 차를 슬슬 고민 중이시라면 신차 정보나 조건, 지금 차 시세 같은 것도\n부담 없이 알려드릴게요.\n주변에 차 알아보시는 분 계시면 편하게 소개해 주셔도 좋고요 🙏`],
+  60:[(c)=>`${c} 출고해 드린 지 벌써 5년이 됐어요.\n5년 동안 믿고 타주셔서 진심으로 감사드립니다 🙏\n\n이제 슬슬 차량 교체를 고민하실 수도 있는 시기라 안부 겸 연락드렸어요.\n지금 차 중고 시세나 새 차 조건이 궁금하시면 언제든 편하게 물어봐 주세요.\n당장 바꾸실 계획이 없으셔도 괜찮아요. 필요하실 때 제가 꼼꼼히 챙겨드릴게요 😊`]
+};
+function careMsg(r,m,date){
+  if(m===0) return thanksMsg(r);
+  const n=msgName(r), car=msgCar(r), seed=(r.id||n)+":m"+m, d=date||todayStr();
+  const head=`${msgHead(seed,n)}\n${seasonLine(d,seed)} ${msgAsk(seed)}\n\n`;
+  const P=phPool("care:"+m,null);
+  const body=P?phFill(pickBy(seed,P,"b"),carVars(car)):pickBy(seed,CARE_BODY[m]||CARE_BODY[6],"b")(car);
+  const tip=[3,6,24].includes(m)?`\n\n💡 ${seasonTip(d,r,seed)}`:"";
+  return `${head}${body}${tip}\n\n${msgClose(seed)}\n\n${MSG_SIGN}`;
+}
+// BMW 고객 6개월 안부: 직접 문구를 저장하지 않았으면 계절·차·경과 기간에 맞춰 매번 다르게
+function bmwAutoBody(r,date){
+  // 차량 얘기(잘 타고 계신지·차 상태·차 관리 팁)는 넣지 않음 — 매각하신 분도 있을 수 있음 (2026-10-22 요청)
+  const n=msgName(r), d=date||todayStr(), seed=(r.id||n)+":"+d;
+  const yrs=/^\d{4}-\d{2}-\d{2}$/.test(r.deliveredAt||"")?Math.floor((new Date(d)-new Date(r.deliveredAt))/31557600000):null;
+  const intro=pickBy(seed,phPool("bmw:intro",null)||["예전에 BMW에서 인연 맺었던 이성훈입니다.","BMW에서 인연 맺었던 이성훈이에요.","BMW 시절 인연 맺었던 이성훈 차장입니다."],"i");
+  const yrLine=yrs&&yrs>=1?pickBy(seed,[`처음 인연 맺은 지 벌써 ${yrs}년이 넘었네요.\n그동안 늘 감사했습니다.`,`어느새 인연 맺은 지 ${yrs}년이 넘었어요.\n잊지 않고 기억해 주셔서 감사합니다.`],"yl"):"";
+  const now=pickBy(seed,phPool("bmw:now",null)||["저는 지금 현대·제네시스 신대치대리점에서 차장으로 일하고 있어요.\n브랜드는 바뀌었지만 도움 필요하신 일 있으면 예전처럼 편하게 연락 주세요.","요즘은 현대·제네시스 신대치대리점에 있어요.\n주변에 차 알아보시는 분이 계시거나 궁금하신 거 있으면 언제든 편하게 물어봐 주세요.","저는 현대·제네시스 신대치대리점에서 잘 지내고 있어요.\n궁금하신 거나 도움 필요하신 일 있으면 부담 없이 연락 주세요."],"now");
+  return `안녕하세요 ${n} 😊\n${intro}\n${seasonLine(d,seed)} ${msgAsk(seed)}${yrLine?`\n\n${yrLine}`:""}\n\n${now}\n\n${msgClose(seed)}\n\n${MSG_SIGN}`;
+}
+
+const MSG_SIGN = "현대·제네시스 신대치대리점\n이성훈 차장 010-7724-0439";
 function thanksMsg(r){
   const n=msgName(r), car=msgCar(r);
+  const seed=(r.id||n)+":m0", P=phPool("thanks",null);
   const tint = r.tint ? `\n\n그리고 선팅하신 지 얼마 안 돼서, 일주일 정도는 창문을 내리지 않으시는 게 좋아요.\n필름이 자리 잡는 데 시간이 조금 필요하거든요 😊` : "";
-  return `안녕하세요 ${n} 😊\n현대자동차 신대치대리점 이성훈 차장입니다.\n\n${car} 출고 진심으로 축하드려요! 🎉\n많은 곳 중에 저를 믿고 맡겨주셔서 정말 감사드립니다.\n\n새 차는 처음 한 달 정도가 이것저것 손에 익히는 시기예요.\n타시다가 기능이 헷갈리거나 궁금한 게 생기시면 언제든 편하게 연락 주세요.\n사소한 것도 괜찮아요!${tint}\n\n앞으로도 차 관련해서는 제가 끝까지 꼼꼼하게 챙겨드리겠습니다 🙏\n늘 안전운전 하시고, 새 차와 좋은 추억 많이 만드세요!\n\n${MSG_SIGN}`;
+  if(P) return `${msgHead(seed,n)}\n\n${phFill(pickBy(seed,P,"b"),carVars(car))}${tint}\n\n${msgClose(seed)}\n\n${MSG_SIGN}`;
+  return `안녕하세요 ${n} 😊\n현대·제네시스 이성훈 차장입니다.\n\n${car} 출고 진심으로 축하드려요! 🎉\n많은 곳 중에 저를 믿고 맡겨주셔서 정말 감사드립니다.\n\n새 차는 처음 한 달 정도가 이것저것 손에 익히는 시기예요.\n타시다가 기능이 헷갈리거나 궁금한 게 생기시면 언제든 편하게 연락 주세요.\n사소한 것도 괜찮아요!${tint}\n\n앞으로도 차 관련해서는 제가 끝까지 꼼꼼하게 챙겨드리겠습니다 🙏\n늘 안전운전 하시고, 새 차와 좋은 추억 많이 만드세요!\n\n${MSG_SIGN}`;
 }
-function careMsg(r,m){
+function careMsgOld(r,m){
   if(m===0) return thanksMsg(r);
   const n=msgName(r), car=msgCar(r);
-  const head=`안녕하세요 ${n} 😊\n현대자동차 신대치대리점 이성훈 차장입니다.\n${seasonLine()} 잘 지내고 계시죠?\n\n`;
+  const head=`안녕하세요 ${n} 😊\n현대·제네시스 이성훈 차장입니다.\n${seasonLine()} 잘 지내고 계시죠?\n\n`;
   const body = {
     1:`${car} 출고해 드린 지 벌써 한 달이 됐네요.\n새 차 타보시니 어떠세요? 😄\n\n처음 한두 달은 기능도 낯설고 궁금한 게 많으실 때라 한번 연락드렸어요.\n내비·커넥티드 서비스 연동, 시트·미러 설정처럼 사소한 것도 편하게 물어봐 주세요.\n제가 아는 선에서 바로바로 알려드릴게요!\n\n타시면서 불편하신 점이 있으면 그것도 꼭 말씀해 주시고요 🙏`,
     3:`${car} 출고하신 지 벌써 3개월이 됐어요.\n이제 운전도 손에 많이 익으셨죠? 🚗\n\n이 시기쯤 타이어 공기압 한 번, 선팅·코팅 상태 한 번 봐주시면 좋아요.\n주행하시다 소리나 경고등처럼 신경 쓰이는 게 있으시면\n작은 거라도 미루지 마시고 편하게 연락 주세요.\n가까운 블루핸즈 예약도 제가 도와드릴게요!`,
@@ -1218,9 +1526,22 @@ function careMsg(r,m){
   }[m];
   return `${head}${body}\n\n늘 안전운전 하시고 좋은 하루 보내세요!\n\n${MSG_SIGN}`;
 }
+function rentMsg(r,end,n){
+  const tn=termName(r), nm=msgName(r), car=msgCar(r), d=end.split("-"), date=`${d[0]}년 ${+d[1]}월 ${+d[2]}일`, seed=(r.id||nm)+":rent"+n;
+  const head=`${msgHead(seed,nm)}\n${seasonLine(smsAddDays(end,-n*30),seed)} ${msgAsk(seed)}\n\n`;
+  const RP=phPool("rent:"+(n>=4?4:3),null);
+  if(RP) return `${head}${phFill(pickBy(seed,RP,"b"),carVars(car,{"구분":tn,"날짜":date}))}\n\n${msgClose(seed)}\n\n${MSG_SIGN}`;
+  if(n>=4) return head+
+`다름이 아니라 ${car} ${tn} 만기가 ${date}로 4개월 정도 남아서 미리 안내드려요 📅\n\n만기 때는 보통\n① 차량 반납\n② 지금 차 인수\n③ 새 차로 다시 ${tn}(재계약)\n중에 고르시게 되는데요.\n\n새 차로 바꾸실 생각이 있으시면 차종에 따라 출고까지 시간이 걸릴 수 있어서, 지금쯤 미리 알아보시는 게 좋아요.\n인수 금액이나 반납 조건도 제가 대신 확인해 드릴 수 있으니 편하게 말씀 주세요.\n\n${msgClose(seed)}\n\n${MSG_SIGN}`;
+  return head+
+`${car} ${tn} 만기가 ${date}로 3개월 남았어요 📅\n반납·인수·재계약 중에 어떻게 하실지 생각해 보셨을까요?\n\n새 차로 바로 이어서 타시려면 지금부터 준비하셔야 만기일에 맞춰 공백 없이 받으실 수 있어요.\n견적이나 인수 조건 비교가 필요하시면 언제든 연락 주세요. 바로 정리해 드릴게요 🙏\n\n${MSG_SIGN}`;
+}
 function insMsg(r,ex){
-  const n=msgName(r), car=msgCar(r), d=ex.str.split("-"), date=`${+d[1]}월 ${+d[2]}일`;
-  const head=`안녕하세요 ${n} 😊\n현대자동차 신대치대리점 이성훈 차장입니다.\n${seasonLine()} 잘 지내고 계시죠?\n\n`;
+  const n=msgName(r), car=msgCar(r), d=ex.str.split("-"), date=`${+d[1]}월 ${+d[2]}일`, seed=(r.id||n)+":ins"+ex.str+":"+(ex.days>30?60:30);
+  const sd=smsAddDays(ex.str,-(ex.days>30?60:30));
+  const head=`${msgHead(seed,n)}\n${seasonLine(sd,seed)} ${msgAsk(seed)}\n\n`;
+  const IP=phPool("ins:"+(ex.days>30?60:30),null);
+  if(IP) return `${head}${phFill(pickBy(seed,IP,"b"),carVars(car,{"날짜":date}))}\n\n${msgClose(seed)}\n\n${MSG_SIGN}`;
   if(ex.days>30) return head +
 `다름이 아니라 ${car} 자동차보험 만기가 ${date}로 두 달 정도 남아서 미리 안내드려요 📅\n\n만기 직전에 급하게 알아보시면 비교할 시간이 부족하더라고요.\n지금쯤 견적을 미리 받아두시면 보험료 아끼시는 데 도움이 많이 돼요.\n\n✔ 블랙박스·주행거리(마일리지) 특약 같은 할인은 꼭 챙기시고\n✔ 운전하시는 분이나 연령 조건이 바뀌셨다면 이번에 같이 정리해 두시면 좋아요\n\n비교 견적이 필요하시면 편하게 말씀 주세요.\n제가 꼼꼼히 같이 봐드릴게요!\n\n${MSG_SIGN}`;
   return head +
@@ -1234,7 +1555,7 @@ function careCard(r,info,focus){
   const st=focus;
   const dtxt = st.days<0 ? `${-st.days}일 지남` : st.days===0 ? "오늘" : `D-${st.days}`;
   return `<article class="alert${st.state==="due"?" need":""}${st.days<0?" urgent":""}">
-    <div style="min-width:0"><b style="font-size:16px">${esc(r.name||"(이름 없음)")}</b>${r.isExample?'<span class="badge ex">예시</span>':""}<span class="status ${st.state==="due"?"need":"done"}">${careTitle(st.m)}</span>
+    <div style="min-width:0"><b style="font-size:16px">${nmH(r)}</b>${r.isExample?'<span class="badge ex">예시</span>':""}<span class="status ${st.state==="due"?"need":"done"}">${careTitle(st.m)}</span>
       <div class="meta">${esc([r.model,r.trim].filter(Boolean).join(" ")||"차종 미입력")} · 출고 <span class="mono">${fmt(r.deliveredAt)}</span></div>
       ${r.phone?`<div class="phone mono">${esc(r.phone)} <button class="copy" type="button" data-copy="${esc(r.phone)}">복사</button></div>`:""}
     </div>
@@ -1262,9 +1583,11 @@ function renderAlertBar(){
     const lateN=due.filter(c=>c.nextDate<tday).length;
     items.unshift(`<button class="abtn call" type="button" data-go="ps">📞 연락 고객 <b>${pd}</b>명${lateN?` <b class="late">(지연 ${lateN})</b>`:""}</button>`);
   }
+  const rn=all.filter(r=>{ const ri=rentInfo(r); return ri&&ri.days>=0&&ri.days<=130&&ri.steps.some(st=>!st.done); }).length;
+  if(rn) items.push(`<button class="abtn" type="button" data-go="alerts">🔑 렌트·리스 만기 안내 <b>${rn}</b>명</button>`);
   const ibn=(typeof ibPendingCount==="function")?ibPendingCount():0;
   const lowc=(typeof ibLowCredit==="function")?ibLowCredit():[];
-  lowc.forEach(x=>items.unshift(`<a class="abtn" style="border-color:var(--danger);background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger);text-decoration:none" href="${x.url}" target="_blank" rel="noopener">💳 ${x.name} 잔액 부족 · 충전하기 ›</a>`));
+  lowc.forEach(x=>items.unshift(`<a class="abtn" style="border-color:var(--danger);background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger);text-decoration:none" href="${x.url}" target="_blank" rel="noopener">${/키 만료/.test(x.name)?"🔑 OpenAI 키 만료 · 통화 분석 멈춤 ›":"💳 "+x.name+" 잔액 부족 · 충전하기 ›"}</a>`));
   const smsF=(typeof smsFailedN==="function")?smsFailedN():0;
   if(smsF) items.unshift(`<button class="abtn" style="border-color:var(--danger);color:var(--danger);background:color-mix(in srgb,var(--danger) 12%,transparent)" type="button" data-go="sms">⚠ 자동 문자 실패 <b>${smsF}</b>건</button>`);
   if(typeof smsAppOff==="function" && smsAppOff()) items.unshift(`<button class="abtn" style="border-color:var(--danger);color:var(--danger);background:color-mix(in srgb,var(--danger) 12%,transparent)" type="button" data-go="sms">📵 본폰 자동 문자 앱 연결 끊김</button>`);
@@ -1533,7 +1856,7 @@ function renderPE(){
   const ro = v => typeof v==="number" ? won(v) : `<span class="unit">–</span>`;
   $("peTable").innerHTML = `<thead><tr><th>고객</th><th>판매수당</th><th>금융수수료</th>${PE_FIELDS.map(([,l])=>`<th>${l}</th>`).join("")}<th>순수익</th><th>수익 메모</th></tr></thead><tbody>` +
     rows.map(r=>`<tr data-id="${esc(r.id)}">
-      <td><b>${esc(r.name||"(이름 없음)")}</b><div class="unit">${esc(r.model||"")} · ${fmt(r.deliveredAt).slice(5)}</div></td>
+      <td><b>${nmH(r)}</b><div class="unit">${esc(r.model||"")} · ${fmt(r.deliveredAt).slice(5)}</div></td>
       <td class="ro">${ro(r.commission)}</td><td class="ro">${ro(r.finance)}</td>
       ${PE_FIELDS.map(([k,l])=>`<td><input class="pe mono" data-f="${k}" inputmode="numeric" value="${typeof r[k]==="number"?won(r[k]):""}" aria-label="${esc((r.name||"")+" "+l)}" placeholder="0"></td>`).join("")}
       <td class="netcell" data-net>${hasMoney(r)?won(netOf(r)):"–"}</td>
@@ -1783,7 +2106,14 @@ function pMergeLog(logs,entry){
 // 캘린더에는 고객 이름 + 차종만
 const pBarLabel=c=>[(c.name||"").trim(), (c.car||"").replace(/\([^)]*\)/g,"").replace(/\s+/g," ").trim()].filter(Boolean).join(" ");
 // --- 계약하면 출고 고객 리스트로: 상담 기록(prospectId)과 연결해서 히스토리가 이어지게
-const P_CONTRACT=["계약"];   // 계약 단계로 저장할 때만 출고 고객 리스트로 넘어간다
+const P_CONTRACT=["계약"];
+// 출고 고객 리스트에 올라간 가망 고객은 '계약' 아래로 내려가지 않음 (연락 완료·상담 입력함이 단계를 바꾸지 못하게)
+function pCustOf(c){ return c&&typeof all!=="undefined" ? all.find(r=>r.prospectId===c.id && !r.canceled && !r.isExample) : null; }
+function pStageGuard(c,stg){
+  const cu=pCustOf(c); if(!cu) return stg;
+  const ok=cu.deliveredAt?["출고 완료","해약"]:["계약","출고 완료","해약"];
+  return ok.includes(stg) ? stg : (cu.deliveredAt?"출고 완료":"계약");
+}   // 계약 단계로 저장할 때만 출고 고객 리스트로 넘어간다
 const P_CLOSED=["해약","출고 완료"];
 let canceledCust=[];
 // 해약: 연결된 출고 고객을 리스트에서 빼고(삭제하지 않고 해약 표시), 상담 기록은 가망 고객에 그대로 둔다
@@ -1799,9 +2129,17 @@ function pOpenCust(cid,tries){
   if(r){ openForm(r); return; }
   if((tries||0)<10) setTimeout(()=>pOpenCust(cid,(tries||0)+1),300);
 }
-async function pToCustomer(pid,c,silent){
+const pToCustBusy={};
+function pToCustomer(pid,c,silent){
+  if(pToCustBusy[pid]) return pToCustBusy[pid];
+  const pr=pToCustomer0(pid,c,silent); pToCustBusy[pid]=pr;
+  pr.finally(()=>setTimeout(()=>{delete pToCustBusy[pid]},3000));
+  return pr;
+}
+async function pToCustomer0(pid,c,silent){
   if(!col||!pcol) return null;
   if(pLinked(c)) return c.customerId;
+  { const ex=all.find(r=>r.prospectId===pid&&!r.canceled); if(ex){ if(c.customerId!==ex.id) try{await pcol.doc(pid).update({customerId:ex.id})}catch(_){} return ex.id; } }
   if(c.customerId && canceledCust.some(r=>r.id===c.customerId)){
     try{ await col.doc(c.customerId).update({canceled:false, canceledAt:null}); if(!silent) toast(`${c.name||"고객"}님 다시 계약 — 출고 고객 리스트로 돌려놨어요.`); return c.customerId; }
     catch(_){ toast("출고 고객 리스트로 옮기지 못했어요. 잠시 후 다시 시도해 주세요."); return null; }
@@ -1836,7 +2174,10 @@ function pItemsOn(d){
   }
   gItemsOn(d).forEach(g=>out.push({g,kind:"gcal",d}));
   const evs=out.filter(o=>o.kind==="event"||o.kind==="gcal"), rest=out.filter(o=>o.kind!=="event"&&o.kind!=="gcal");
-  return evs.concat(rest.sort((a,b)=>(a.kind==="done")-(b.kind==="done")||(a.c.name||"").localeCompare(b.c.name||"")));
+  const list=evs.concat(rest.sort((a,b)=>(a.kind==="done")-(b.kind==="done")||(a.c.name||"").localeCompare(b.c.name||"")));
+  // 완료되지 않은 일정을 맨 위로 (같은 묶음 안에서는 원래 순서 유지)
+  const isDone=o=>o.kind==="event"?!!evDone(o.ev,o.d):o.kind==="gcal"?/✓/.test((o.g&&o.g.summary)||""):o.kind==="done";
+  return list.map((o,i)=>[o,i]).sort((a,b)=>isDone(a[0])-isDone(b[0])||a[1]-b[1]).map(x=>x[0]);
 }
 function renderPC(){
   if(!$("pcCal")) return;
@@ -1849,7 +2190,7 @@ function renderPC(){
     const its=ploaded&&!poffline?pItemsOn(s):[];
     const cls=["pc-cell",d.getMonth()!==pcur.m?"out":"",s===t?"today":"",d.getDay()===0?"sun":"",d.getDay()===6?"sat":"",PHOL[s]?"hol":"",s===pSel?"sel":""].join(" ");
     let bars=PHOL[s]?`<span class="pc-hname">${PHOL[s]}</span>`:"";
-    const room=3-(PHOL[s]?1:0);
+    const room=6-(PHOL[s]?1:0);
     its.slice(0,room).forEach(it=>{ if(it.kind==="gcal"){ bars+=`<span class="pc-bar gc">${esc((gTime(it.g)?gTime(it.g)+" ":"")+(it.g.summary||"(제목 없음)"))}</span>`; return; } if(it.kind==="event"){ bars+=`<span class="pc-bar ev c-${evCat(it.ev)}${evDone(it.ev,s)?" done":""}">${esc((it.ev.time?it.ev.time+" ":"")+it.ev.title)}</span>`; return; } bars+=`<span class="pc-bar ${it.kind==="done"?"done":""} ${it.late?"late":""}" style="--c:var(--ev-call-bg);color:var(--ev-call-fg)">${esc(pBarLabel(it.c))}</span>`});
     if(its.length>room) bars+=`<span class="pc-more">+${its.length-room}</span>`;
     h+=`<button type="button" class="${cls}" data-pday="${s}" aria-label="${pshort(s)} 일정 ${its.length}건"><span class="pc-dn"><b>${d.getDate()}</b></span>${bars}</button>`;
@@ -2019,7 +2360,7 @@ function pOpenEdit(id,dateForNew){
   const st={files:[...(c.files||[])],added:[],removed:[],busy:0};
   const logs=[...(c.logs||[])].reverse();
   pOpenSheet(`
-    <div class="pc-hd"><h3>${id?esc(c.name):"새 가망 고객"}</h3>${id?`<div class="actions">${pLinked(c)?`<button class="btn" type="button" id="pcGoCust">출고 고객 보기</button>`:`<button class="btn" type="button" id="pcToDel">계약 → 출고 고객으로</button>`}<button class="btn primary" type="button" id="pcDone">연락 완료</button></div>`:""}</div>
+    <div class="pc-hd"><h3>${id?esc(c.name):"새 가망 고객"}</h3><div class="actions">${id?`${pLinked(c)?`<button class="btn" type="button" id="pcGoCust">출고 고객 보기</button>`:`<button class="btn" type="button" id="pcToDel">출고고객으로</button>`}<button class="btn primary" type="button" id="pcDone">연락 완료</button>`:""}<button class="btn primary" type="button" id="pcSave">${id?"저장":"등록"}</button><button class="btn" type="button" id="pcCancel">닫기</button></div></div>
     ${id&&c.phone?`<p class="pc-note">연락처 <span class="mono">${esc(c.phone)}</span> <button class="copy" type="button" data-copy="${esc(c.phone)}">복사</button></p>`:""}
     <div class="pc-grid2">
       <div class="pc-fld"><label for="pc_name">이름 *</label><input id="pc_name" value="${esc(c.name)}" placeholder="홍길동 대표님"></div>
@@ -2038,8 +2379,7 @@ function pOpenEdit(id,dateForNew){
     </div>
     <div class="pc-fld"><span class="pc-lbl">첨부 (문자·카톡 캡처, 통화 녹음)</span><div id="pcAttWrap"></div></div>
     ${id?`<div class="pc-log"><span class="pc-lbl">연락 기록 ${logs.length}건</span>${logs.length?logs.map(pLogHTML).join(""):'<p class="pc-note">아직 기록이 없어요. ‘연락 완료’를 누르면 통화 내용·카톡·녹음이 여기에 쌓이고 달력에는 취소선으로 남아요.</p>'}</div>`:""}
-    <div class="pc-foot">${id?`<button class="btn danger ghost" type="button" id="pcDel">고객 삭제</button>`:""}
-      <div class="r"><button class="btn" type="button" id="pcCancel">닫기</button><button class="btn primary" type="button" id="pcSave">${id?"저장":"등록"}</button></div></div>`,
+    ${id?`<div class="pc-foot" style="justify-content:flex-end"><button class="btn" type="button" id="pcDel" style="background:var(--danger);border-color:var(--danger);color:#fff">고객 삭제</button></div>`:""}`,
     "edit",id,()=>pdrop(st.added));
   const rer=()=>{$("pcAttWrap").innerHTML=pAttachBlock(st.files,st.busy);pWireAttach(st,rer)}; rer();
   $("pcCancel").onclick=()=>pClose();
@@ -2054,7 +2394,9 @@ function pOpenEdit(id,dateForNew){
   const gc=$("pcGoCust"); if(gc) gc.onclick=()=>{ pClose(); showTab("ledger"); pOpenCust(c.customerId); };
   const del=$("pcDel");
   if(del) del.onclick=async()=>{
-    if(del.dataset.arm!=="1"){del.dataset.arm="1";del.textContent="한 번 더 누르면 삭제";return}
+    const back=c.stage==="출고 완료"?"계약":c.stage==="계약"?"상담 중":"";
+    if(del.dataset.arm!=="1"){del.dataset.arm="1";del.textContent=back?`한 번 더 누르면 '${back}'(으)로 돌리기`:"한 번 더 누르면 삭제";return}
+    if(back){ try{ await revertProspect(c); pClose(true); toast(`${c.name||"고객"}님을 '${back}'(으)로 돌렸어요`); }catch(_){ toast("되돌리지 못했어요."); } return; }
     try{await pcol.doc(id).delete();ibPurge("p:"+id);if(c.gcalId)gDel(c.gcalId);const ne=await delCustEvents("p:"+id,c.name);await pdrop([...pAllFiles(c),...st.added]);st.added=[];pClose(true);toast(ne?`고객과 연결된 일정 ${ne}개를 삭제했어요`:"고객을 삭제했어요")}catch(e){toast("삭제하지 못했어요.")}
   };
   $("pcSave").onclick=async()=>{
@@ -2083,7 +2425,7 @@ function pOpenDone(id){
     <div class="pc-fld"><label for="pd_chat">카톡·문자 내용 붙여넣기</label><textarea id="pd_chat" rows="4" placeholder="카톡 대화를 길게 눌러 복사한 뒤 그대로 붙여넣으세요"></textarea></div>
     <div class="pc-fld"><span class="pc-lbl">통화 녹음 · 캡처 첨부</span><div id="pcAttWrap"></div></div>
     <div class="pc-grid2">
-      <div class="pc-fld"><label for="pd_stage">진행 단계</label><select id="pd_stage">${popts(PSTAGES.includes(c.stage||"신규 문의")?PSTAGES:PSTAGES.concat([c.stage]),c.stage||"신규 문의")}</select></div>
+      <div class="pc-fld"><label for="pd_stage">진행 단계</label>${pCustOf(c)?`<select id="pd_stage" disabled>${popts([pStageGuard(c,c.stage)],pStageGuard(c,c.stage))}</select><span class="meta" style="font-size:12px">출고 고객에 올라가 있어서 단계가 고정돼요</span>`:`<select id="pd_stage">${popts(PSTAGES.includes(c.stage||"신규 문의")?PSTAGES:PSTAGES.concat([c.stage]),c.stage||"신규 문의")}</select>`}</div>
       <div class="pc-fld"><label for="pd_next">다음 연락할 날</label><input id="pd_next" type="date" value=""></div>
     </div>
     ${pquick("pd_next")}
@@ -2100,7 +2442,7 @@ function pOpenDone(id){
     const note=$("pd_note").value.trim(); if(note) entry.note=note;
     if(st.files.length) entry.files=st.files;
     const logs=pMergeLog(c.logs,entry);
-    const data={logs,stage:$("pd_stage").value,nextDate:$("pd_next").value||"",nextAction:$("pd_action").value.trim(),lastContact:todayStr()};
+    const data={logs,stage:pStageGuard(c,$("pd_stage").value),nextDate:$("pd_next").value||"",nextAction:$("pd_action").value.trim(),lastContact:todayStr()};
     { const _h=pNewsHit(c); if(_h) data.newsAck=_h.id; }
     $("pcSave").disabled=true;
     if(await psave(id,data,false)){st.added=[];pClose(true);
@@ -2426,7 +2768,7 @@ let newsSeen=null;
 const newsKey=n=>n.id+(n.confirmed?":c":"");
 // 빨간불 = 최근 3일 소식·중요(hot)·출시 확정 중 아직 안 눌러본 것
 const newsRed=n=>(newsIsNew(n)||n.hot||n.confirmed)&&!(newsSeen||[]).includes(newsKey(n));
-const newsUnread=()=>carnews.filter(newsRed);
+const newsUnread=()=>carnews.filter(n=>n.type==="upcoming"&&newsRed(n)); // 출시 예정만 (2026-11-02 요청)
 function renderNewsBadge(){ const k=newsSeen===null?0:newsUnread().length; $("newsBadge").textContent=k; $("newsBadge").hidden=!k; }
 async function markNewsSeen(id){
   if(!db||newsSeen===null) return;
@@ -2457,8 +2799,7 @@ function pOpenNews(){
   pOpenSheet(`<div class="pc-hd"><h3>🚗 신차 소식</h3><button class="btn ghost" type="button" id="nwClose">닫기</button></div>
     <p class="pc-note">매일 아침 자동 확인 · 눌러서 자세히 ${checked?"· "+checked:""}</p>
     <p class="nw-sec">출시 예정</p>${list(up,"아직 정리된 출시 예정 정보가 없어요.")}
-    <p class="nw-sec">최근 소식 <small>기사·공식 발표</small></p>${list(nw,"아직 모인 소식이 없어요.")}
-    <p class="nw-sec">현장 정보 <small>영업사원 블로그·인스타·스레드 (비공식 참고)</small></p>${list(fd,"아직 모인 현장 정보가 없어요.")}`,"news",null);
+`,"news",null);
   $("nwClose").onclick=()=>pClose();
   document.querySelectorAll(".nw-item[data-nwid]").forEach(el=>el.addEventListener("toggle",()=>{ if(el.open){ el.classList.remove("hot"); markNewsSeen(el.dataset.nwid); } }));
 }
@@ -2489,7 +2830,7 @@ function renderPS(){
     .filter(c=>{ const d=dOf(c); if(fy&&d.slice(0,4)!==fy) return false; if(fm&&(!d||+d.slice(5,7)!==+fm)) return false; return true; })
     .filter(c=>psFilter.stage==="전체"||(c.stage||"신규 문의")===psFilter.stage)
     .filter(c=>!qq||[c.name,c.phone,c.car,c.memo,c.inquiry,c.nextAction,c.source,...(c.logs||[]).map(l=>(l.text||"")+" "+(l.chat||""))].join(" ").toLowerCase().includes(qq))
-    .sort((a,b)=>psFilter.due?(a.nextDate||"9999").localeCompare(b.nextDate||"9999"):(String(b.createdAt||"").localeCompare(String(a.createdAt||""))||String(b.lastContact||"").localeCompare(String(a.lastContact||""))));
+    .sort((a,b)=>psFilter.due?(a.nextDate||"9999").localeCompare(b.nextDate||"9999"):(String(b.ibAt||b.createdAt||"").localeCompare(String(a.ibAt||a.createdAt||""))||String(b.lastContact||"").localeCompare(String(a.lastContact||""))));
   $("psList").innerHTML = !prospects.length ? `<p class="pc-empty">아직 가망 고객이 없어요. <b>+ 가망 고객</b>으로 첫 문의를 등록하세요.</p>`
     : !list.length ? `<p class="pc-empty">조건에 맞는 가망 고객이 없어요.</p>`
     : list.map(c=>pItemHTML({c,kind:"todo",want:pWantLine(c),nocar:true,late:c.nextDate&&c.nextDate<t&&!P_CLOSED.includes(c.stage),dateLabel:dOf(c)?fmt(dOf(c)):"",text:(pNewsHit(c)?`🚗 ${pNewsHit(c).model||"신차"} ${pNewsHit(c).launchDate?pshort(pNewsHit(c).launchDate)+" 출시":"출시 확정"} · 바로 연락 · `:"")+(c.nextDate?(c.nextDate===t?"오늘":pshort(c.nextDate))+" · ":"연락일 미정 · ")+(c.nextAction||"")+((c.logs||[]).length?` · 기록 ${(c.logs||[]).length}건`:"")})).join("");
@@ -2525,11 +2866,11 @@ $("psDelBtn").onclick=async()=>{
   const b=$("psDelBtn"); if(!psSel||!psSel.size||!pcol) return;
   if(!b.classList.contains("arm")){ b.classList.add("arm"); b.textContent=`${psSel.size}명 정말 삭제`; setTimeout(()=>{ b.classList.remove("arm"); b.textContent="삭제"; },3500); return; }
   b.classList.remove("arm"); b.textContent="삭제"; b.disabled=true;
-  const ids=[...psSel]; let n=0;
+  const ids=[...psSel]; let n=0, nb=0;
   for(const id of ids){ const c=prospects.find(x=>x.id===id); if(!c) continue;
-    try{ await pcol.doc(id).delete(); n++; ibPurge("p:"+id); if(c.gcalId) gDel(c.gcalId); await delCustEvents("p:"+id,c.name); await pdrop(pAllFiles(c)); }catch(_){}
+    try{ if(await revertProspect(c)){ nb++; continue; } await pcol.doc(id).delete(); n++; ibPurge("p:"+id); if(c.gcalId) gDel(c.gcalId); await delCustEvents("p:"+id,c.name); await pdrop(pAllFiles(c)); }catch(_){}
   }
-  toast(`${n}명을 삭제했어요 (연락 기록·일정 포함)`); psSel=new Set(); psBulkUI();
+  toast(`${n}명을 삭제했어요 (연락 기록·일정 포함)${nb?` · 계약/출고 ${nb}명은 이전 단계로 돌렸어요`:""}`); psSel=new Set(); psBulkUI();
 };
 $("psAdd").onclick=()=>pOpenEdit(null,todayStr());
 $("psQ").addEventListener("input",()=>{ psFilter.q=$("psQ").value; renderPS(); });
@@ -2581,12 +2922,27 @@ function renderProfit(){
   $("pMissing").textContent = miss ? `${Y}년 출고 ${rows.length}대 중 ${miss}대는 수익이 아직 입력되지 않았어요. 출고 고객에서 수정을 눌러 입력하세요.` : "";
 }
 $("pYear").addEventListener("change",renderProfit);
+// 자동 문자 탭 안에 보험 만료·안부 인사·BMW 고객을 묶음 (2026-11-03)
+const SMS_GROUP=["sms","alerts","care","bmw"];
+const SUBNAV_HTML=`<div class="subnav"><div class="segs" role="group" aria-label="자동 문자 메뉴"><button type="button" data-sub="sms">자동 문자 <span class="count" data-subc="smsCareBadge" title="감사·안부 인사 + 보험 만료 연락할 고객" hidden></span><span class="count" data-subc="smsBadge" style="background:var(--danger)" hidden></span></button><button type="button" data-sub="alerts">보험 만료 <span class="count" data-subc="tabBadge" hidden></span></button><button type="button" data-sub="care">안부 인사</button></div><button type="button" class="subbmw" data-sub="bmw">BMW 고객 ›</button></div>`;
+["viewSms","viewAlerts","viewCare","viewBmw"].forEach(v=>{ const el=document.getElementById(v); if(el) el.insertAdjacentHTML("afterbegin",SUBNAV_HTML); });
+function subnavSync(){
+  document.querySelectorAll("[data-sub]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.sub===currentTab));
+  document.querySelectorAll("[data-subc]").forEach(c=>{ const src=document.getElementById(c.dataset.subc); const n=src&&!src.hidden?src.textContent:""; c.textContent=n; c.hidden=!n||n==="0"; });
+}
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-sub]"); if(b){ showTab(b.dataset.sub); } });
+setInterval(()=>{ if(SMS_GROUP.includes(currentTab)) subnavSync(); },2000);
+// 자동 문자 탭에도 감사·안부 인사(+보험 만료) 연락할 고객 숫자 표시
+function smsCareBadgeSync(){ const n=id=>{ const el=document.getElementById(id); return el&&!el.hidden?(+el.textContent||0):0; }; const k=n("careBadge")+n("tabBadge"), b=document.getElementById("smsCareBadge"); if(b){ b.textContent=k; b.hidden=!k; } if(SMS_GROUP.includes(currentTab)) subnavSync(); }
+setInterval(smsCareBadgeSync,2000); setTimeout(smsCareBadgeSync,800);
 function showTab(t){
   if(["profit","pe","calc","fin"].includes(t) && !unlocked) t="ledger";
-  const map={cal:["viewCal","tabCal"],ps:["viewPS","tabPS"],ledger:["viewLedger","tabLedger"],bmw:["viewBmw","tabBmw"],alerts:["viewAlerts","tabAlerts"],care:["viewCare","tabCare"],sms:["viewSms","tabSms"],profit:["viewProfit","tabProfit"],calc:["viewCalc","tabCalc"],fin:["viewFin","tabFin"],pe:["viewPE","tabPE"]};
+  const map={cal:["viewCal","tabCal"],ps:["viewPS","tabPS"],ledger:["viewLedger","tabLedger"],bmw:["viewBmw","tabBmw"],alerts:["viewAlerts","tabAlerts"],care:["viewCare","tabCare"],sms:["viewSms","tabSms"],second:["viewSecond","tabSecond"],profit:["viewProfit","tabProfit"],calc:["viewCalc","tabCalc"],fin:["viewFin","tabFin"],pe:["viewPE","tabPE"]};
   Object.entries(map).forEach(([k,[v,b]])=>{ $(v).hidden = k!==t; $(b).setAttribute("aria-selected", k===t); });
   currentTab=t;
+  if(SMS_GROUP.includes(t)){ $("tabSms").setAttribute("aria-selected",true); subnavSync(); }
   if(t==="sms" && typeof smsLoad==="function") smsLoad(true);
+  if(t==="second" && typeof scLoad==="function") scLoad(false);
   $("pcFab").hidden = t!=="cal"; $("pcToday").hidden = t!=="cal";
   try{ history.replaceState(null,"","#"+(["profit","pe","calc","fin"].includes(t)?"ledger":t)); }catch(_){}
 }
@@ -2601,6 +2957,14 @@ $("alertList").addEventListener("click",async e=>{
     const r=all.find(x=>x.id===ms.dataset.msg), ex=nextExpiry(r.insuranceStart);
     const txt=insMsg(r,ex);
     try{ await navigator.clipboard.writeText(txt); toast("보험 안내 문자를 복사했어요. 카톡에 붙여넣으세요."); }catch(_){ toast("복사하지 못했어요."); }
+    return;
+  }
+  const rk=e.target.closest("[data-rcontact]");
+  if(rk && col){
+    const r=all.find(x=>x.id===rk.dataset.id), ri=rentInfo(r), k=rk.dataset.rcontact; if(!ri) return;
+    const on=!(ri.steps.find(st=>st.k===k)||{}).done; rk.disabled=true;
+    try{ await col.doc(r.id).update({rentContact:{[ri.end]:{[k]: on?todayStr():null}}}); toast(on?"안내 완료로 체크했어요.":"체크를 해제했어요."); }
+    catch(_){ toast("저장하지 못했어요."); rk.disabled=false; }
     return;
   }
   const ck=e.target.closest("[data-contact]");
@@ -2618,6 +2982,7 @@ if(location.hash==="#alerts") showTab("alerts");
 if(location.hash==="#care") showTab("care");
 if(location.hash==="#sms") showTab("sms");
 if(location.hash==="#bmw") showTab("bmw");
+if(location.hash==="#second") showTab("second");
 
 // --- 엑셀(xlsx) 전체 저장
 function loadXLSX(){
@@ -2685,6 +3050,7 @@ $("csvBtn").onclick=exportExcel;
 
 // ===== 상담 입력함: 갤럭시 '상담 자동전송' 앱 → 서버(Supabase) → Claude 분석 결과를 확인하고 저장 =====
 const SB="Supabase", SB_PROJECT="fyyfeqwthbgetwkayodu";
+let ibSelMode=false, ibSel=new Set(), ibBulk=false;
 let ibRows=[], ibState="wait", ibMsg="", ibBusy=false, ibStarted=false, ibAutoOn=true, ibRecent=[], ibBlocks=[];
 const IB_AUTO_MIN=0.7; // Claude 확신도가 이 이상이면 확인 없이 자동 저장
 const IB_KIND={call:"📞 통화",kakao:"💛 카톡",sms:"💬 문자",text:"📝 메모",image:"🖼 캡처"};
@@ -2724,9 +3090,10 @@ function ibLowCredit(){
   const out=[];
   if(errs.some(e=>/Claude 분석/.test(e)&&/credit balance|billing|insufficient|402/i.test(e))) out.push({name:"Claude API",url:"https://console.anthropic.com/settings/billing"});
   if(errs.some(e=>/음성 변환/.test(e)&&/insufficient_quota|quota|billing|429/i.test(e))) out.push({name:"OpenAI",url:"https://platform.openai.com/settings/organization/billing"});
+  if(errs.some(e=>/음성 변환/.test(e)&&/expired|invalid_api_key|401/i.test(e))) out.push({name:"OpenAI 키 만료",url:"https://platform.openai.com/api-keys"});
   return out;
 }
-function ibPendingCount(){ return ibRows.filter(r=>(r.status==="pending"&&ibRelevant(r))||r.status==="error").length; }
+function ibPendingCount(){ return ibRows.filter(r=>r.status==="pending"&&ibRelevant(r)).length; }
 function ibBadge(){ const n=ibPendingCount(); $("inboxBadge").textContent=n; $("inboxBadge").hidden=!n; }
 // 저장된 고객이 아직 있는지 (지운 고객의 상담은 목록에서 숨김)
 function ibTargetAlive(t){ t=String(t||""); if(t.startsWith("p:")) return !ploaded||poffline||prospects.some(x=>x.id===t.slice(2)); if(t.startsWith("c:")) return !loaded||all.some(x=>x.id===t.slice(2)); return true; }
@@ -2944,19 +3311,21 @@ async function ibSaveGroup(g,card){
   return msg;
 }
 function ibRender(force){
-  if(pKind!=="inbox") return;
+  if(pKind!=="inbox"||ibBulk) return;
   const sheet=pq(".pc-sheet"); if(!sheet) return;
   if(!force && sheet.contains(document.activeElement) && document.activeElement.matches("input,select,textarea")) return;
   const list=[...ibRows].sort((a,b)=>(a.status==="pending"?0:1)-(b.status==="pending"?0:1));
   const rel=list.filter(r=>r.status!=="pending"||ibRelevant(r)), off=list.filter(r=>r.status==="pending"&&!ibRelevant(r));
   const scroll=sheet.scrollTop;
-  sheet.innerHTML=`<div class="pc-hd"><h3>📥 상담 입력함 <span style="color:var(--muted);font-size:14px">${ibPendingCount()}건</span></h3><div class="actions"><button class="btn" type="button" id="ibRefresh">새로고침</button><button class="btn ghost" type="button" id="ibClose">닫기</button></div></div>
+  sheet.innerHTML=`<div class="pc-hd"><h3>📥 상담 입력함 <span style="color:var(--muted);font-size:14px">${ibPendingCount()}건</span></h3><div class="actions"><button class="btn${ibSelMode?" primary":""}" type="button" id="ibSelBtn">${ibSelMode?"선택 끝":"☑ 선택"}</button><button class="btn" type="button" id="ibRefresh">새로고침</button><button class="btn ghost" type="button" id="ibClose">닫기</button></div></div>
     <p class="pc-note">차량 관련 상담만 남기고, 사적인 통화·대화는 서버에서 바로 지워요. ${ibAutoOn?"Claude가 확실하다고 본 상담은 <b>자동으로 저장</b>되고, 애매한 것만 여기 남아요.":"자동 저장이 꺼져 있어요. 하나씩 확인하고 저장하세요."}</p>
     <label class="seg" style="flex-direction:row;align-items:center;gap:8px;font-size:14px;color:var(--fg)"><input type="checkbox" id="ibAuto" style="width:auto"${ibAutoOn?" checked":""}> 확실한 상담은 자동 저장</label>
     ${ibState==="warn"?`<div class="notice">${esc(ibMsg)} <button class="btn" type="button" id="ibRetryConn" style="margin-left:6px">다시 시도</button></div>`:""}
     ${ibState==="wait"?`<p class="ib-state">불러오는 중…</p>`:""}
-    <div class="pc-items">${ibGroups(rel.filter(r=>r.status==="pending")).map(ibGroupHTML).join("")}${rel.filter(r=>r.status!=="pending").map(ibCardHTML).join("")}</div>
-    ${ibState==="on"&&!rel.length?`<p class="pc-empty">확인할 상담이 없어요. 통화가 끝나거나 카톡·문자를 캡처하면 잠시 뒤 정리돼요.</p>`:""}
+    ${(()=>{ const ke=rel.filter(r=>r.status==="error"&&/음성 변환/.test(r.error||"")&&/expired|invalid_api_key|401/i.test(r.error||"")).length; return ke?`<div class="notice">⚠️ 통화 녹음 분석이 멈췄어요 — OpenAI 키가 만료돼서 통화 ${ke}건을 글로 바꾸지 못했어요. 새 키를 넣으면 다시 분석할 수 있어요 (녹음은 남아 있어요).</div>`:""; })()}
+    <div class="pc-items">${ibGroups(rel.filter(r=>r.status==="pending")).map(ibGroupHTML).join("")}${rel.filter(r=>r.status==="processing").map(ibCardHTML).join("")}</div>
+    ${rel.some(r=>r.status==="error")?`<details class="ib-raw"><summary>분석 실패 ${rel.filter(r=>r.status==="error").length}건 (고객인지 아직 몰라요)</summary><div class="pc-items" style="margin-top:8px">${rel.filter(r=>r.status==="error").map(ibCardHTML).join("")}</div></details>`:""}
+    ${ibState==="on"&&!rel.some(r=>r.status!=="error")?`<p class="pc-empty">확인할 상담이 없어요. 통화가 끝나거나 카톡·문자를 캡처하면 잠시 뒤 정리돼요.</p>`:""}
     ${off.length?`<details class="ib-raw"><summary>관련 없어 보이는 것 ${off.length}건</summary><div class="pc-items" style="margin-top:8px">${off.map(ibCardHTML).join("")}</div></details>`:""}
     ${ibBlocks.length?`<details class="ib-raw"><summary>🚫 제외한 사람 ${ibBlocks.length}명 (통화·카톡·문자를 분석하지 않음)</summary><div class="pc-items" style="margin-top:8px">${ibBlocks.map(x=>`<div class="ib-card off" style="flex-direction:row;align-items:center;justify-content:space-between"><b>${esc(x.value)}</b><button class="btn" type="button" data-ibunblock="${esc(x.id)}">제외 풀기</button></div>`).join("")}</div></details>`:""}
     ${ibRecent.length?`<details class="ib-raw"><summary>✅ 자동으로 저장한 상담 ${ibRecent.length}건 (최근 3일)</summary><div class="pc-items" style="margin-top:8px">${ibRecent.map(x=>`<div class="ib-card off"><div class="ib-top"><span class="ib-kind">${IB_KIND[x.kind]||x.kind}</span><span class="ib-when">${esc(ibWhen(x))}</span><b>${esc(x.contact_name||"")}</b></div>${x.summary?`<p class="ib-sum">${esc(x.summary)}</p>`:""}${x.saved_to?`<span class="ib-next">→ ${esc(x.saved_to)}</span>`:""}</div>`).join("")}</div></details>`:""}`;
@@ -2964,7 +3333,56 @@ function ibRender(force){
   $("ibClose").onclick=()=>pClose();
   $("ibAuto").onchange=async e=>{ ibAutoOn=e.target.checked; try{ await settingsCol.doc("inbox").set({auto:ibAutoOn, updatedAt:new Date().toISOString()}); }catch(_){} toast(ibAutoOn?"확실한 상담은 자동으로 저장할게요":"자동 저장을 껐어요. 하나씩 확인해서 저장하세요"); ibRender(true); if(ibAutoOn) ibLoad(); };
   $("ibRefresh").onclick=()=>{ ibState="wait"; ibRender(true); ibLoad(); };
+  $("ibSelBtn").onclick=()=>{ ibSelMode=!ibSelMode; ibSel.clear(); ibRender(true); };
+  if(ibSelMode) ibSelDecorate(sheet);
   const rc=$("ibRetryConn"); if(rc) rc.onclick=()=>{ ibState="wait"; ibRender(true); ibLoad(); };
+}
+// --- 상담 입력함: 여러 개 선택해서 한 번에 지우기 / 저장
+function ibCardIds(card){ return card.dataset.ibgroup?card.dataset.ibgroup.split(","):[card.dataset.ibid]; }
+function ibSelDecorate(sheet){
+  const cards=[...sheet.querySelectorAll(".pc-items > [data-ibid]")].filter(c=>!c.classList.contains("ib-selrow"));
+  ibSel.forEach(k=>{ if(!cards.some(c=>c.dataset.ibid===k)) ibSel.delete(k); });
+  cards.forEach(c=>{
+    const id=c.dataset.ibid, on=ibSel.has(id);
+    const lb=document.createElement("label"); lb.className="ib-chk";
+    lb.innerHTML=`<input type="checkbox" data-ibsel="${esc(id)}"${on?" checked":""}> 선택`;
+    c.prepend(lb); c.classList.toggle("ib-on",on);
+  });
+  const hd=sheet.querySelector(".pc-hd");
+  const bar=document.createElement("div"); bar.className="ib-bulk"; bar.id="ibBulkBar";
+  hd.after(bar); ibBulkBar();
+  bar.addEventListener("click",ibBulkClick);
+  sheet.querySelectorAll("[data-ibsel]").forEach(x=>x.onchange=()=>{ const id=x.dataset.ibsel; x.checked?ibSel.add(id):ibSel.delete(id); x.closest("[data-ibid]").classList.toggle("ib-on",x.checked); ibBulkBar(); });
+}
+function ibBulkBar(){
+  const bar=$("ibBulkBar"); if(!bar) return;
+  const sheet=pq(".pc-sheet"), all=sheet?[...sheet.querySelectorAll("[data-ibsel]")]:[];
+  const n=ibSel.size, cards=ibSelCards(), canSave=cards.filter(c=>c.querySelector('[data-ibact="save"]')).length;
+  bar.innerHTML=`<b>${n}건 선택</b><button class="btn" type="button" data-ibbulk="all">${n&&n===all.length?"선택 해제":"전체 선택"}</button><button class="btn danger" type="button" data-ibbulk="del"${n?"":" disabled"}>🗑 선택 지우기</button><button class="btn primary" type="button" data-ibbulk="save"${canSave?"":" disabled"}>선택 저장${canSave&&canSave<n?` (${canSave}건)`:""}</button>`;
+}
+function ibSelCards(){ const sheet=pq(".pc-sheet"); if(!sheet) return []; return [...sheet.querySelectorAll(".pc-items > [data-ibid]")].filter(c=>ibSel.has(c.dataset.ibid)); }
+async function ibBulkClick(e){
+  const b=e.target.closest("[data-ibbulk]"); if(!b) return;
+  const k=b.dataset.ibbulk, sheet=pq(".pc-sheet");
+  if(k==="all"){ const xs=[...sheet.querySelectorAll("[data-ibsel]")]; const allOn=ibSel.size&&ibSel.size===xs.length; xs.forEach(x=>{ x.checked=!allOn; const id=x.dataset.ibsel; allOn?ibSel.delete(id):ibSel.add(id); x.closest("[data-ibid]").classList.toggle("ib-on",!allOn); }); ibBulkBar(); return; }
+  const cards=ibSelCards(); if(!cards.length) return;
+  if(k==="del"){
+    if(b.dataset.arm!=="1"){ b.dataset.arm="1"; b.textContent=`정말 ${cards.length}건 지울까요?`; b.classList.add("arm"); setTimeout(()=>{ if(b.isConnected){ b.dataset.arm=""; ibBulkBar(); } },4000); return; }
+    sheet.querySelectorAll("#ibBulkBar button").forEach(x=>x.disabled=true);
+    let n=0; ibBulk=true;
+    try{ for(const c of cards) for(const id of ibCardIds(c)){ try{ await ibMark(id,"dismissed"); n++; }catch(_){} } }
+    finally{ ibBulk=false; }
+    ibSel.clear(); toast(`${n}건을 지웠어요`); ibRender(true); return;
+  }
+  if(k==="save"){
+    const todo=cards.filter(c=>c.querySelector('[data-ibact="save"]'));
+    sheet.querySelectorAll("#ibBulkBar button").forEach(x=>x.disabled=true);
+    let ok=0, fail=0; ibBulk=true;
+    try{ for(const c of todo){ try{ await ibDoAct(c,"save",true); ok++; }catch(_){ fail++; } } }
+    finally{ ibBulk=false; }
+    ibSel.clear(); toast(`${ok}건 저장했어요${fail?` · ${fail}건은 저장하지 못했어요(이름·대상 확인)`:""}${todo.length<cards.length?` · 분석 안 된 ${cards.length-todo.length}건은 그대로 뒀어요`:""}`);
+    if(ibAutoOn) await ibAutoRun(); ibRender(true);
+  }
 }
 function ibOpen(){ pOpenSheet(`<p class="ib-state">불러오는 중…</p>`,"inbox",null); ibRender(true); ibLoad(); }
 $("inboxBtn").onclick=ibOpen;
@@ -3028,9 +3446,10 @@ async function ibSave(r,card,vals){
   }
   if(target.startsWith("p:")){
     const p=prospects.find(x=>x.id===target.slice(2)); if(!p) throw "가망 고객을 찾을 수 없어요";
-    const data={logs:pMergeLog(p.logs,entry), lastContact:(p.lastContact&&p.lastContact>date)?p.lastContact:date};
+    const data={logs:pMergeLog(p.logs,entry), lastContact:(p.lastContact&&p.lastContact>date)?p.lastContact:date, ibAt:new Date().toISOString()};
     { const _h=pNewsHit(p); if(_h) data.newsAck=_h.id; }
-    if(stage) data.stage=stage;
+    if(stage) data.stage=pStageGuard(p,stage);
+    else if(pCustOf(p) && pStageGuard(p,p.stage)!==p.stage) data.stage=pStageGuard(p,p.stage);
     if(next){ data.nextDate=next; data.nextAction=act||p.nextAction||""; }
     else if(act) data.nextAction=act;
     if(!p.car&&car) data.car=car;
@@ -3072,10 +3491,12 @@ document.addEventListener("click",async e=>{
   try{ const id=u.dataset.ibunblock; if(id) await sbSql(`delete from public.inbox_block where id=${sqlq(id)}`); toast("제외를 풀었어요. 다음 통화부터 다시 분석해요"); await ibLoad(); }
   catch(err){ u.disabled=false; toast("처리하지 못했어요"); }
 });
-document.addEventListener("click",async e=>{
+document.addEventListener("click",e=>{
   const b=e.target.closest("[data-ibact]"); if(!b) return;
-  const card=b.closest("[data-ibid]"), id=card&&card.dataset.ibid, r=ibRows.find(x=>x.id===id); if(!r) return;
-  const act=b.dataset.ibact;
+  const card=b.closest("[data-ibid]"); if(card) ibDoAct(card,b.dataset.ibact,false).catch(()=>{});
+});
+async function ibDoAct(card,act,bulk){
+  const id=card&&card.dataset.ibid, r=ibRows.find(x=>x.id===id); if(!r) return;
   card.querySelectorAll("button").forEach(x=>x.disabled=true);
   const grp=card.dataset.ibgroup?card.dataset.ibgroup.split(",").map(x=>ibRows.find(y=>y.id===x)).filter(Boolean):null;
   try{
@@ -3089,7 +3510,7 @@ document.addEventListener("click",async e=>{
     }
     if(grp&&grp.length>1){
       if(act==="dismiss"){ for(const x of grp) await ibMark(x.id,"dismissed"); toast(`${grp.length}건을 무시했어요`); }
-      else if(act==="save"){ toast(await ibSaveGroup(grp,card)); if(ibAutoOn) await ibAutoRun(); }
+      else if(act==="save"){ const m=await ibSaveGroup(grp,card); if(!bulk){ toast(m); if(ibAutoOn) await ibAutoRun(); } }
       ibRender(true); return;
     }
     if(act==="dismiss"){ await ibMark(id,"dismissed"); toast("무시했어요"); }
@@ -3099,13 +3520,14 @@ document.addEventListener("click",async e=>{
       await sbSql(`update public.inbox set status='approved', handled_at=now(), saved_target=${sqlq(pre)} where id=${sqlq(id)}`);
       let msg; try{ msg=await ibSave(r,null,v); }catch(err){ await sbSql(`update public.inbox set status='pending', handled_at=null, saved_target=null where id=${sqlq(id)}`).catch(()=>{}); throw err; }
       ibRows=ibRows.filter(x=>x.id!==id); ibBadge(); renderAlertBar();
-      sbSql(`update public.inbox set saved_to=${sqlq(msg)}, saved_target=${sqlq(ibLastTarget||pre)} where id=${sqlq(id)}`).catch(()=>{}); toast(msg); if(ibAutoOn) await ibAutoRun(); }
+      sbSql(`update public.inbox set saved_to=${sqlq(msg)}, saved_target=${sqlq(ibLastTarget||pre)} where id=${sqlq(id)}`).catch(()=>{}); if(!bulk){ toast(msg); if(ibAutoOn) await ibAutoRun(); } }
     ibRender(true);
   }catch(err){
+    if(bulk) throw err;
     toast(typeof err==="string"?err:(err&&err.code?ibErrText(err):"처리하지 못했어요. 잠시 후 다시 시도해 주세요."));
     card.querySelectorAll("button").forEach(x=>x.disabled=false);
   }
-});
+}
 
 
 // ===== 자동 문자: 관리 시스템이 발송 목록(서버)에 올리고 → 본폰 '상담 자동전송' 앱이 유심으로 보냄 → 보내면 연락 완료 자동 체크 =====
@@ -3118,7 +3540,9 @@ function smsRecipients(r){
   const phones=[...new Set((String(r.phone||"").match(/01[016789][\s.\-]?\d{3,4}[\s.\-]?\d{4}/g)||[]).map(ibDigits))].filter(p=>/^01\d{8,9}$/.test(p));
   const nm=String(r.name||"");
   const names=[nm.replace(/\(.*?\)/g,"").trim(), ...[...nm.matchAll(/\(([^)]*)\)/g)].flatMap(m=>m[1].split(/[,/·]/)).map(x=>x.trim()).filter(Boolean)];
-  return phones.map((phone,i)=>({phone, name:names[i]||"", sfx:i?"#"+(i+1):"", r:Object.assign({},r,{name:names[i]||""})}));
+  const out=phones.map((phone,i)=>({phone, name:names[i]||"", sfx:i?"#"+(i+1):"", r:Object.assign({},r,{name:names[i]||""})}));
+  (Array.isArray(r.extra)?r.extra:[]).forEach((x,j)=>{ const ph=ibDigits(x.phone||""); if(!/^01[016789]\d{7,8}$/.test(ph)||out.some(o=>o.phone===ph)) return; out.push({phone:ph, name:x.name||"", sfx:"#x"+(j+1), r:Object.assign({},r,{name:x.name||"", honor:x.honor||"", extra:[]})}); });
+  return out;
 }
 const smsAddDays=(s,n)=>{ const [y,m,d]=s.split("-").map(Number); return dstr(new Date(y,m-1,d+n)); };
 const smsPhoneFmt=d=>d.length===11?`${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}`:d.length===10?`${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}`:d;
@@ -3144,9 +3568,9 @@ function smsWanted(){
     const ci=careInfo(r);
     if(ci) ci.steps.forEach(st=>{
       if(st.done||st.date<lo||st.date>hi) return;
-      rc.forEach(p=>out.push({key:`c:${r.id}:m${st.m}${p.sfx}`, cid:r.id, name:p.name, phone:p.phone, kind:st.m===0?"thanks":"care", label:careTitle(st.m), date:st.date, body:careMsg(p.r,st.m)}));
+      rc.forEach(p=>out.push({key:`c:${r.id}:m${st.m}${p.sfx}`, cid:r.id, name:p.name, phone:p.phone, kind:st.m===0?"thanks":"care", label:careTitle(st.m), date:st.date, body:careMsg(p.r,st.m,st.date)}));
     });
-    const ex=nextExpiry(r.insuranceStart);
+    const ex=insExp(r);
     if(ex && ex.days>=3){
       const c=contactOf(r,ex);
       [["d60",60],["d30",30]].forEach(([k,n])=>{
@@ -3156,6 +3580,11 @@ function smsWanted(){
         rc.forEach(p=>out.push({key:`c:${r.id}:ins${n}:${ex.str}${p.sfx}`, cid:r.id, name:p.name, phone:p.phone, kind:"ins", label:`보험 만기 ${n}일 전`, date:d, body:insMsg(p.r,{str:ex.str, days:n})}));
       });
     }
+    const ri=rentInfo(r);
+    if(ri && ri.days>=14) ri.steps.forEach(st=>{
+      if(st.done||st.date<lo||st.date>hi) return;
+      rc.forEach(p=>out.push({key:`c:${r.id}:rent${st.n}:${ri.end}${p.sfx}`, cid:r.id, name:p.name, phone:p.phone, kind:"rent", label:`${termName(r)} 만기 ${st.n}개월 전`, date:st.date, body:rentMsg(p.r,ri.end,st.n)}));
+    });
   });
   return out.concat(holWanted(), bmwWanted());
 }
@@ -3175,6 +3604,15 @@ async function smsSync(){
       const vals=want.map(w=>`(${sqlq(w.key)},${sqlq(w.cid)},${sqlq(w.name)},${sqlq(w.phone)},${sqlq(w.kind)},${sqlq(w.label)},${sqlq(w.body)},${sqlq(smsSendAt(w.date))})`).join(",");
       await sbSql(`insert into public.sms_queue (key,customer_id,name,phone,kind,label,body,send_at) values ${vals} on conflict (key) do nothing`);
     }
+    // 1-2) 본폰 고객(현대·BMW) 번호 → 세컨폰 단체문자에서 자동 제외 (같은 고객이 양쪽에서 받지 않도록)
+    try{
+      const mp=[...new Set(all.concat(bmw||[]).filter(r=>!r.isExample).flatMap(r=>smsRecipients(r).map(p=>p.phone)))];
+      const key=mp.slice().sort().join(",");
+      if(mp.length && key!==window.__mainPhonesKey){
+        for(let i=0;i<mp.length;i+=500) await sbSql(`insert into public.main_phones (phone) values ${mp.slice(i,i+500).map(p=>`(${sqlq(p)})`).join(",")} on conflict (phone) do nothing`);
+        window.__mainPhonesKey=key;
+      }
+    }catch(_){}
     // 2) 예약된 문자: 고객 정보가 바뀌었으면 내용 갱신 / 더 이상 보낼 필요 없으면 취소
     const sch=await sbSql("select id,key,name,phone,body,send_at,edited from public.sms_queue where status='scheduled' and (key like 'c:%' or key like 'b:%')");
     for(const q of sch){
@@ -3190,15 +3628,16 @@ async function smsSync(){
       if(q.body!==w.body||q.phone!==w.phone||q.name!==w.name||!same)
         await sbSql(`update public.sms_queue set body=${sqlq(w.body)}, phone=${sqlq(w.phone)}, name=${sqlq(w.name)}, send_at=${sqlq(sa)}, updated_at=now() where id=${sqlq(q.id)} and status='scheduled' and not edited`);
     }
-    // 3) 보낸 문자 → 안부·보험 연락 완료 자동 체크
-    const sent=await sbSql("select id,key,sent_at from public.sms_queue where status='sent' and not applied and key like 'c:%'");
+    // 3) 보낸 문자 + 직접 "보내지 않기" 한 문자 → 안부·보험 연락 완료 자동 체크 (다음 시점으로 진행)
+    const sent=await sbSql("select id,key,sent_at,updated_at from public.sms_queue where (status='sent' or (status='canceled' and note='직접 취소')) and not applied and key like 'c:%'");
     for(const s of sent){
-      const d=s.sent_at?pymd(ibTime(s.sent_at)):todayStr();
+      const d=s.sent_at?pymd(ibTime(s.sent_at)):s.updated_at?pymd(ibTime(s.updated_at)):todayStr();
       const r=all.find(x=>x.id===smsKeyCust(s.key));
       let m;
       if(r && col){
         try{
           if((m=s.key.match(/:m(\d+)(#\d+)?$/))) { if(!(r.careCheck||{})["m"+m[1]]) await col.doc(r.id).update({careCheck:{["m"+m[1]]:d}}); }
+          else if((m=s.key.match(/:rent(4|3):(\d{4}-\d{2}-\d{2})(#\d+)?$/))) { const k="m"+m[1]; if(!((r.rentContact||{})[m[2]]||{})[k]) await col.doc(r.id).update({rentContact:{[m[2]]:{[k]:d}}}); }
           else if((m=s.key.match(/:ins(60|30):(\d{4}-\d{2}-\d{2})(#\d+)?$/))) { const k="d"+m[1]; if(!((r.insContact||{})[m[2]]||{})[k]) await col.doc(r.id).update({insContact:{[m[2]]:{[k]:d}}}); }
         }catch(_){ continue; }
       }
@@ -3209,11 +3648,16 @@ async function smsSync(){
   finally{ smsSyncing=false; }
 }
 async function smsLoad(quiet){
-  if(!gmcp||smsBusy) return; smsBusy=true;
+  if(!gmcp||smsBusy) return; smsBusy=true; const quiet0=smsSyncing;
   try{
-    const [set]=await sbSql("select enabled, send_hour, app_seen_at, app_info, callback, optout from public.sms_settings where id=1");
+    const [set]=await sbSql("select enabled, send_hour, app_seen_at, app_info, callback, optout, phrases from public.sms_settings where id=1");
     smsSet=set||{enabled:false};
-    smsRows=await sbSql("select id,key,customer_id,name,phone,kind,label,body,send_at,status,edited,sent_at,error,note,updated_at,media_id from public.sms_queue where kind <> 'callback' and not hidden and (status in ('scheduled','sending','failed') or updated_at > now() - interval '30 days') order by send_at asc limit 500");
+    { const ph=(smsSet&&smsSet.phrases&&typeof smsSet.phrases==="object")?smsSet.phrases:{}; const changed=(ph.week||"")!==(smsPh.week||"")||(ph.updated_at||"")!==(smsPh.updated_at||""); smsPh=ph; if(changed&&!quiet0) smsScheduleSync(1500); }
+    // 예정·실패는 빠짐없이 전부, 보낸·취소는 최근 것 위주로 (단체문자가 많아도 예정 문자가 잘리지 않게)
+    const Q="select id,key,customer_id,name,phone,kind,label,body,send_at,status,edited,sent_at,error,note,updated_at,media_id from public.sms_queue where kind <> 'callback' and not hidden and ";
+    const act=await sbSql(Q+"status in ('scheduled','sending','failed') order by send_at asc limit 1000");
+    const old=await sbSql(Q+"status not in ('scheduled','sending','failed') and updated_at > now() - interval '30 days' order by updated_at desc limit 700");
+    smsRows=act.concat(old).sort((a,b)=>String(a.send_at||"").localeCompare(String(b.send_at||"")));
     smsState="ok"; smsErr="";
   }catch(err){ smsState="err"; smsErr=err&&err.code?ibErrText(err):"자동 문자 목록을 불러오지 못했어요"; }
   finally{ smsBusy=false; renderSms(); renderAlertBar(); }
@@ -3232,13 +3676,12 @@ function smsAppOff(){
   return Date.now()-ibTime(smsSet.app_seen_at) > 3*3600000;
 }
 const SMS_ST={scheduled:["예정","need"],sending:["보내는 중","need"],sent:["보냄","done"],failed:["실패","fail"],canceled:["보내지 않음","off"]};
-const SMS_KIND={thanks:"🎉",care:"💬",ins:"📅",test:"🧪",manual:"✉️",hol:"💌",callback:"📨"};
-const SMS_AD=new Set(["thanks","care","ins","hol"]);
+const SMS_KIND={thanks:"🎉",care:"💬",ins:"📅",rent:"🔑",test:"🧪",manual:"✉️",hol:"💌",callback:"📨"};
+const SMS_AD=new Set(["thanks","care","ins","rent","hol"]);
 function smsOptout(){ return String((smsSet&&smsSet.optout)||"").trim(); }
 function smsAdBody(q){
-  if(!SMS_AD.has(q.kind)) return q.body||"";
-  const b=String(q.body||"").replace(/^\s*\(광고\)\s*/,"").replace(/\n*무료수신거부[^\n]*\s*$/,"");
-  return `(광고) ${b}\n\n무료수신거부 ${smsOptout()||"080-○○○-○○○○"}`;
+  // 출고 고객 문자라 (광고)·무료수신거부를 붙이지 않음 (서버도 동일)
+  return String(q.body||"").replace(/^\s*\(광고\)\s*/,"").replace(/\n*무료수신거부[^\n]*\s*$/,"");
 }
 function smsCard(q){
   const [stTxt,stCls]=SMS_ST[q.status]||[q.status,""];
@@ -3282,6 +3725,7 @@ function renderSms(){
     : seen ? `📱 본폰 앱 마지막 연결 <b>${seen}</b>${smsAppOff()?' <span style="color:var(--danger)">· 폰 앱이 오래 연결되지 않았어요. 앱을 한 번 열어 주세요</span>':""}${/권한 없음/.test(smsSet.app_info||"")?` <span style="color:var(--danger)">· ⚠ ${esc((smsSet.app_info.match(/[^·]*권한 없음/g)||[]).map(x=>x.trim()).join(", "))} — 본폰 앱에서 권한을 허용해 주세요</span>`:""}`
     : `📱 본폰 앱이 아직 연결되지 않았어요. <b>상담 자동전송 앱(1.4.2 이상)</b>을 설치하고 문자 권한을 허용해 주세요`;
   $("smsOffNote").hidden=on||smsState!=="ok";
+  { const pn=$("smsPhNote"); if(pn){ const ph=smsPh||{}, cnt=Object.values(ph.slots||{}).reduce((a,x)=>a+(Array.isArray(x)?x.length:0),0); pn.hidden=smsState!=="ok"; pn.innerHTML=ph.updated_at?`📝 문구 점검 <b>${esc(String(ph.updated_at).slice(0,10))}</b> · 이번 주 새 문구 ${cnt}개로 고객마다 다르게 나가요 (매주 월요일 교체)${ph.note?` · ${esc(ph.note)}`:""}`:"📝 기본 문구로 나가요 (매주 월요일 점검 때 새 문구로 교체)"; } }
   const oi=$("optIn"); if(oi && document.activeElement!==oi && smsState==="ok") oi.value=smsOptout();
   $("optWarn").hidden=smsState!=="ok"||!!smsOptout();
   const nPast=smsRows.filter(q=>q.status==="scheduled"&&ibTime(q.send_at)<=Date.now()).length;
@@ -3291,6 +3735,12 @@ function renderSms(){
   if(smsFilter==="sent"){ list=sent; empty="최근 30일 동안 보낸 문자가 없어요."; }
   if(smsFilter==="fail"){ list=failed; empty="실패한 문자가 없어요."; }
   if(smsFilter==="off"){ list=canceled; empty="보내지 않기로 한 문자가 없어요."; }
+  // 현대 / BMW 필터 (키가 c: 현대, b: BMW)
+  const br=smsBrand||"all";
+  const brOf=q=>String(q.key||"").startsWith("b:")?"b":String(q.key||"").startsWith("c:")?"c":"etc";
+  const nC=list.filter(q=>brOf(q)==="c").length, nB=list.filter(q=>brOf(q)==="b").length;
+  document.querySelectorAll("[data-sbr]").forEach(b=>{ const k=b.dataset.sbr; b.setAttribute("aria-pressed",k===br); b.textContent=k==="all"?`전체 ${list.length}`:k==="c"?`현대 ${nC}`:`BMW ${nB}`; });
+  if(br!=="all"){ list=list.filter(q=>brOf(q)===br); if(!list.length) empty=`${br==="b"?"BMW":"현대"} 고객 문자가 없어요.`; }
   $("smsList").innerHTML = smsState!=="ok" ? "" : list.length ? list.map(smsCard).join("") : `<div class="empty">${empty}</div>`;
   const offs=all.filter(r=>r.smsOff).map(r=>({r,k:"c:"+r.id})).concat(bmw.filter(r=>r.smsOff).map(r=>({r,k:"b:"+r.id})));
   renderHol(); if(typeof renderCb==="function") renderCb();
@@ -3298,6 +3748,8 @@ function renderSms(){
 }
 async function smsDo(q, msg){ try{ await sbSql(q); if(msg) toast(msg); }catch(err){ toast(err&&err.code?ibErrText(err):"처리하지 못했어요. 잠시 후 다시 시도해 주세요."); } await smsLoad(true); }
 document.querySelectorAll("[data-sf]").forEach(b=>b.onclick=()=>{ smsFilter=b.dataset.sf; renderSms(); });
+var smsBrand="all"; try{ smsBrand=localStorage.getItem("smsBrand")||"all"; }catch(_){}
+document.querySelectorAll("[data-sbr]").forEach(b=>b.onclick=()=>{ smsBrand=b.dataset.sbr; try{ localStorage.setItem("smsBrand",smsBrand); }catch(_){} renderSms(); });
 $("smsSwitch").onclick=async()=>{
   const on=!(smsSet&&smsSet.enabled);
   if(on && smsAsk!=="on"){
@@ -3315,6 +3767,122 @@ $("optSave").onclick=async()=>{
   await smsDo(`update public.sms_settings set optout=${f?sqlq(f):"null"}, updated_at=now() where id=1`, f?"수신거부 번호를 저장했어요. 자동 문자에 붙어서 나가요.":"수신거부 번호를 지웠어요. 자동 문자는 멈춰요.");
 };
 $("smsAskCancel").onclick=()=>{ smsAsk=null; renderSms(); };
+// ===== 세컨폰 문자: 세컨폰 '차부자 문자' 앱 설정 (second_sms_settings, 앱은 서버 함수 second로 받아감) =====
+var scSet=null, scKind="안부", scBusy=false, scState="wait", scTimer=null, scWait=0;
+const SC_G=[["scG1","새해"],["scG2","설날"],["scG3","추석"],["scG4","크리스마스"]];
+const scG=()=>{ const o={}; SC_G.forEach(([id,k])=>o[k]=$(id).value); return o; };
+const scGSaved=k=>String(((scSet&&scSet.tpl_greet)||{})[k]||"");
+function scKst(t){ return new Date(t+9*3600e3).toISOString().slice(0,10); }
+function scDay(ymd){
+  const hol=window.__scHol||{}, md=ymd.slice(5), dow=new Date(ymd+"T12:00:00Z").getUTCDay();
+  let greet=null;
+  if(md>="12-23"&&md<="12-25") greet="크리스마스"; else if(md==="12-30"||md==="12-31"||md==="01-01") greet="새해";
+  else for(let i=0;i<=3&&!greet;i++){ const h=hol[scKst(new Date(ymd+"T12:00:00Z").getTime()-9*3600e3+i*86400e3)]; if(h&&(h.g==="설날"||h.g==="추석")) greet=h.g; }
+  const h=hol[ymd]; return {greet, off:!greet&&(dow===0||dow===6||!!h), why:h?h.n:(dow===0||dow===6?"주말":"")};
+}
+const scSplit=raw=>String(raw||"").replace(/\r/g,"").split(/\n\s*---\s*\n/).map(x=>x.trim()).filter(Boolean);
+function scAgo(ts){ const t=ts?new Date(ts).getTime():0; if(!t) return ""; const m=Math.round((Date.now()-t)/60000); if(m<1) return "방금"; if(m<60) return m+"분 전"; const h=Math.round(m/60); if(h<24) return h+"시간 전"; return Math.round(h/24)+"일 전"; }
+function scDirtyNow(){ return !!scSet && (SC_G.some(([id,k])=>$(id).value!==scGSaved(k)) || scKind!==scSet.kind || $("scHello").value!==scSet.tpl_hello || $("scPromo").value!==scSet.tpl_promo || $("scSign").value!==scSet.signature); }
+function scFill(){ scKind=scSet.kind||"안부"; $("scHello").value=scSet.tpl_hello||""; $("scPromo").value=scSet.tpl_promo||""; $("scSign").value=scSet.signature||""; SC_G.forEach(([id,k])=>$(id).value=scGSaved(k)); }
+function scRender(){
+  const ok=scState==="ok", on=!!(scSet&&scSet.enabled), sw=$("scSw");
+  sw.disabled=!ok||scBusy; sw.setAttribute("aria-pressed",on); sw.textContent=!ok?"–":on?"✅ 켜짐":"⛔ 꺼짐";
+  $("scSwNote").innerHTML=!ok?(scState==="wait"?"불러오는 중…":""):on?"매일 <b>오후 2시</b>에 세컨폰이 대상 고객에게 천천히 보내요 (하루 한도 안에서, 같은 고객은 45일 간격).":"꺼져 있어요. 켜면 다음 발송 시각부터 세컨폰이 보내요.";
+  if(scSet){
+    const seen=scAgo(scSet.app_seen_at);
+    $("scApp").innerHTML=seen?`📱 세컨폰 앱 마지막 연결 <b>${seen}</b>${scSet.app_info?" · "+esc(scSet.app_info):""}`:"📱 세컨폰 앱이 아직 연결되지 않았어요. 세컨폰에 <b>차부자 문자 1.1</b>을 설치하고 한 번 열어 주세요.";
+    $("scToday").textContent=scSet.today_sent??"–"; $("scMonth").textContent=scSet.month_unique??"–";
+    $("scTargets").textContent=scSet.targets==null?"–":Number(scSet.targets).toLocaleString("ko-KR")+"명";
+    { const ol=window.__scOpt||[]; $("scOptN").textContent=ol.length+"명"; $("scOptList").innerHTML=ol.length?ol.map(o=>`<div class="sc-row" style="border-top:1px solid var(--line);padding-top:6px"><span class="mono">${esc(smsPhoneFmt(String(o.phone||"")))}</span><span class="meta">${esc({link:"링크",reply:"답장",manual:"직접 추가"}[o.source]||"")} · ${esc(o.at||"")}</span></div>`).join(""):'<div class="meta">아직 수신거부한 고객이 없어요.</div>'; }
+    $("scLast").textContent=[scSet.last_run?"최근 결과: "+scSet.last_run:"", "링크로 수신거부한 고객: "+(Number(scSet.optout_n)||0)+"명 (자동 제외)"].filter(Boolean).join(" · ");
+  }
+  document.querySelectorAll("[data-sck]").forEach(b=>{ b.setAttribute("aria-pressed",b.dataset.sck===scKind); b.disabled=!ok; });
+  $("scKindNote").innerHTML=scKind==="혜택"?"🎁 <b>혜택 문구</b>가 나가요. 광고성이라 앱이 맨 앞에 <b>(광고)</b>, 끝에 <b>무료수신거부 링크</b>(고객마다 다름)를 자동으로 붙여요. 고객이 링크에서 수신거부를 누르면 다음 발송부터 자동으로 빠져요.":"💬 <b>안부 문구</b>가 나가요. 안부도 맨 앞에 <b>(광고)</b>, 끝에 <b>무료수신거부 링크</b>(고객마다 다름)가 자동으로 붙어요.";
+  ["scHello","scPromo","scSign"].concat(SC_G.map(x=>x[0])).forEach(id=>$(id).disabled=!ok);
+  SC_G.forEach(([id],i)=>{ $("scTagG"+(i+1)).textContent=scSplit($(id).value).length+"개"; });
+  if(window.__scHol){
+    const now=Date.now(), t=scDay(scKst(now));
+    $("scDayNow").innerHTML="오늘: "+(t.greet?"<b>"+t.greet+" 인사</b> 보내는 날":t.off?"<b>쉬는 날</b> ("+esc(t.why)+")":"평일 · 보내는 날");
+    const ev=[]; let prev=null;
+    for(let i=1;i<=75&&ev.length<4;i++){ const y=scKst(now+i*86400e3), d=scDay(y), key=d.greet?"g"+d.greet:d.off&&d.why!=="주말"?"h"+d.why:null;
+      if(key&&key!==prev) ev.push(`${+y.slice(5,7)}/${+y.slice(8)} ${d.greet?"🎉 "+d.greet+" 인사 시작":"쉼 · "+esc(d.why)}`); prev=key; }
+    $("scDayNext").innerHTML=ev.length?"다가오는 날: "+ev.join(" · "):"";
+  }
+  const nH=scSplit($("scHello").value).length, nP=scSplit($("scPromo").value).length;
+  $("scTagH").textContent=nH+"개"+(scKind==="안부"?" · 사용 중":""); $("scTagH").className="sc-tag"+(scKind==="안부"?" on":"");
+  $("scTagP").textContent=nP+"개"+(scKind==="혜택"?" · 사용 중":""); $("scTagP").className="sc-tag"+(scKind==="혜택"?" on":"");
+  const list=scSplit($(scKind==="혜택"?"scPromo":"scHello").value);
+  let body=(list[0]||"(문구가 비어 있어요)").replace(/\{(이름|고객명)\}[ \t]*(고객)?님?[ \t]*[,~!]?[ \t]*/g,"").split("\n").map(x=>x.trim()).join("\n").trim();
+  const sig=$("scSign").value.trim(); if(sig) body+="\n\n"+sig;
+  if(!body.startsWith("(광고)")) body="(광고)"+body; body+="\n무료수신거부 https://lshihh306.github.io/crm-sync/n/?c=783gwwb2";
+  $("scPv").textContent=body;
+  const n=[...body].length; $("scPvMeta").textContent=`${n}자 · ${n>70?"장문(LMS)":"단문(SMS)"}${list.length>1?` · 문구 ${list.length}개 중 1번`:""}`;
+  const d=scDirtyNow();
+  $("scSave").disabled=!ok||scBusy||!d; $("scRevert").disabled=!ok||scBusy||!d;
+  $("scDirty").textContent=!ok?"":d?"바뀐 내용이 있어요 — 저장해야 세컨폰에 반영돼요":"저장된 내용과 같아요"; $("scDirty").style.color=d?"var(--warn)":"";
+}
+function scErr(msg){ const n=$("scNotice"); n.hidden=!msg; n.textContent=msg||""; }
+async function scLoad(keep){
+  if(!gmcp){ if(scWait++<20){ clearTimeout(scTimer); scTimer=setTimeout(()=>scLoad(keep),1000); } else { scState="err"; scErr(ibErrText({code:"unavailable"})); scRender(); } return; }
+  try{
+    const [r]=await sbSql("select enabled, kind, tpl_hello, tpl_promo, signature, tpl_greet, app_seen_at, app_info, last_run, today_sent, month_unique, targets, (select count(*) from public.second_sms_optout where source<>'test') as optout_n from public.second_sms_settings where id=1");
+    if(!r) throw {code:"tool_error",message:"세컨폰 설정이 없어요"};
+    try{ const hs=await sbSql("select to_char(d,'YYYY-MM-DD') as d, name, greet from public.kr_holidays where d >= (now() at time zone 'Asia/Seoul')::date - 1 order by d limit 80"); const m={}; hs.forEach(h=>m[h.d]={n:h.name,g:h.greet}); window.__scHol=m; }catch(_){}
+    try{ window.__scOpt=await sbSql("select phone, source, to_char(created_at at time zone 'Asia/Seoul','YYYY.MM.DD HH24:MI') as at from public.second_sms_optout where source<>'test' order by created_at desc limit 500"); }catch(_){}
+    const was=scDirtyNow(); scSet=r; scState="ok"; scErr("");
+    if(!(keep&&was)) scFill();
+  }catch(err){ if(!scSet) scState="err"; scErr(err&&err.code?ibErrText(err):"세컨폰 설정을 불러오지 못했어요"); }
+  scRender();
+}
+async function scRun(q,msg){
+  scBusy=true; scRender();
+  try{ await sbSql(q); if(msg) toast(msg); scBusy=false; await scLoad(false); }
+  catch(err){ toast(err&&err.code?ibErrText(err):"저장하지 못했어요. 잠시 후 다시 시도해 주세요."); }
+  finally{ scBusy=false; scRender(); }
+}
+$("scSw").onclick=()=>{ const on=!(scSet&&scSet.enabled); scRun(`update public.second_sms_settings set enabled=${on}, updated_at=now() where id=1`, on?"켰어요. 다음 발송 시각부터 세컨폰이 보내요.":"껐어요. 세컨폰 단체문자를 보내지 않아요."); };
+document.querySelectorAll("[data-sck]").forEach(b=>b.onclick=()=>{ scKind=b.dataset.sck; scRender(); });
+["scHello","scPromo","scSign"].concat(SC_G.map(x=>x[0])).forEach(id=>$(id).addEventListener("input",scRender));
+$("scRevert").onclick=()=>{ scFill(); scRender(); };
+// 수신거부 번호 칸: 금액처럼 쉼표 넣지 않고 010-1234-5678 형식으로 자동 하이픈
+$("scOptIn").addEventListener("input",e=>{ const el=e.target, d=el.value.replace(/\D/g,"").slice(0,11);
+  const out=d.length<4?d:d.length<8?d.slice(0,3)+"-"+d.slice(3):d.length<11?d.slice(0,3)+"-"+d.slice(3,6)+"-"+d.slice(6):d.slice(0,3)+"-"+d.slice(3,7)+"-"+d.slice(7);
+  if(out!==el.value) el.value=out; });
+$("scOptIn").addEventListener("keydown",e=>{ if(e.key==="Enter") $("scOptAdd").click(); });
+$("scOptAdd").onclick=()=>{ const p=String($("scOptIn").value||"").replace(/\D/g,""); if(!/^01\d{8,9}$/.test(p)){ toast("휴대폰 번호를 확인해 주세요."); return; } $("scOptIn").value=""; scRun(`insert into public.second_sms_optout (phone, source) values (${sqlq(p)},'manual') on conflict (phone) do update set source=case when second_sms_optout.source='test' then 'manual' else second_sms_optout.source end`, "제외했어요. 세컨폰이 다음 확인 때 받아가서 더 이상 보내지 않아요."); };
+$("scSave").onclick=()=>{
+  const h=$("scHello").value, p=$("scPromo").value, sg=$("scSign").value;
+  if(scKind==="안부"&&!scSplit(h).length){ toast("안부 문구가 비어 있어요."); return; }
+  if(scKind==="혜택"&&!scSplit(p).length){ toast("혜택 문구가 비어 있어요."); return; }
+  scRun(`update public.second_sms_settings set kind=${sqlq(scKind)}, tpl_hello=${sqlq(h)}, tpl_promo=${sqlq(p)}, signature=${sqlq(sg)}, tpl_greet=${sqlq(JSON.stringify(scG()))}::jsonb, updated_at=now() where id=1`, "저장했어요. 세컨폰 앱이 다음 확인 때 받아가요.");
+};
+setInterval(()=>{ if(document.visibilityState==="visible" && currentTab==="second" && !scBusy) scLoad(true); }, 60000);
+// ===== 본폰 수신거부 명단 (main_sms_optout, 2026-11-10) =====
+let moRows=[];
+function moWho(ph){
+  const hit=(arr,pre)=>{ for(const r of arr||[]) for(const p of smsRecipients(r)) if(p.phone===ph) return pre+(r.name&&r.name!=="고객님"?r.name:"이름 없음"); return ""; };
+  return hit(all,"현대 · ")||hit(typeof bmw!=="undefined"?bmw:[],"BMW · ")||"";
+}
+function moRender(){
+  $("moN").textContent=moRows.length; $("moN").hidden=!moRows.length;
+  $("moList").innerHTML=moRows.length?moRows.map(o=>`<div style="display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:6px 0;flex-wrap:wrap"><span class="mono" style="min-width:120px">${esc(smsPhoneFmt(o.phone))}</span><span style="flex:1;min-width:0">${esc(moWho(o.phone))}</span><span class="meta">${o.source==="link"?"링크로 거부":"직접 추가"} · ${esc(o.at||"")}</span><button class="btn ghost" type="button" data-mo-del="${esc(o.phone)}" style="font-size:12.5px">해제</button></div>`).join(""):'<div class="meta">아직 수신거부한 고객이 없어요.</div>';
+}
+async function moLoad(){
+  if(!gmcp) return;
+  try{ moRows=await sbSql("select phone, source, to_char(created_at at time zone 'Asia/Seoul','YYYY.MM.DD HH24:MI') as at from public.main_sms_optout order by created_at desc limit 1000"); moRender(); }
+  catch(err){ $("moList").innerHTML=`<div class="meta">${esc(err&&err.code?ibErrText(err):"명단을 불러오지 못했어요")}</div>`; }
+}
+$("moBtn").onclick=e=>{ const b=$("moBox"), o=b.hidden; b.hidden=!o; e.currentTarget.setAttribute("aria-expanded",o); if(o) moLoad(); };
+$("moIn").addEventListener("input",e=>{ const el=e.target, d=el.value.replace(/\D/g,"").slice(0,11); const out=d.length<4?d:d.length<8?d.slice(0,3)+"-"+d.slice(3):d.length<11?d.slice(0,3)+"-"+d.slice(3,6)+"-"+d.slice(6):d.slice(0,3)+"-"+d.slice(3,7)+"-"+d.slice(7); if(out!==el.value) el.value=out; });
+$("moIn").addEventListener("keydown",e=>{ if(e.key==="Enter") $("moAdd").click(); });
+$("moAdd").onclick=async()=>{ const p=String($("moIn").value||"").replace(/\D/g,""); if(!/^01\d{8,9}$/.test(p)){ toast("휴대폰 번호를 확인해 주세요."); return; }
+  try{ await sbSql(`insert into public.main_sms_optout (phone, source) values (${sqlq(p)},'manual') on conflict (phone) do nothing`); await sbSql(`update public.sms_queue set status='canceled', note='본폰 수신거부한 번호', updated_at=now() where status='scheduled' and phone=${sqlq(p)} and kind not in ('callback','test')`); $("moIn").value=""; toast("제외했어요. 이 번호로는 본폰 자동·광고 문자가 나가지 않아요."); moLoad(); smsLoad(true); }
+  catch(err){ toast(err&&err.code?ibErrText(err):"저장하지 못했어요."); } };
+$("moList").addEventListener("click",async e=>{ const b=e.target.closest("[data-mo-del]"); if(!b) return; const p=b.dataset.moDel;
+  if(b.dataset.ok!=="1"){ b.dataset.ok="1"; b.textContent="정말 해제?"; b.style.color="var(--danger)"; setTimeout(()=>{ if(b.isConnected){ b.dataset.ok=""; b.textContent="해제"; b.style.color=""; } },3000); return; }
+  try{ await sbSql(`delete from public.main_sms_optout where phone=${sqlq(p)}`); toast("해제했어요. 다시 자동 문자 대상이 돼요."); moLoad(); }catch(_){ toast("해제하지 못했어요."); } });
+setTimeout(function moWait(){ if(gmcp) moLoad(); else setTimeout(moWait,1500); },1500);
+document.getElementById("smsGuideBtn").onclick=e=>{ const g=$("smsGuide"), o=g.hidden; g.hidden=!o; e.currentTarget.setAttribute("aria-expanded",o); e.currentTarget.textContent=o?"닫기":"발송 기준 보기"; };
 $("smsTest").onclick=()=>smsDo(`insert into public.sms_queue (key,name,phone,kind,label,body,send_at) values (${sqlq("test:"+Date.now())},'내 폰 테스트',${sqlq(SMS_MY)},'test','테스트 문자',${sqlq("자동 문자 테스트예요 😊\n이 문자가 잘 보이면 본폰 자동 발송이 정상이에요.\n\n"+MSG_SIGN)},now())`, "테스트 문자를 올렸어요. 본폰 앱이 가져가면 1~5분 안에 내 폰으로 와요.");
 $("smsRefresh").onclick=()=>{ toast("목록을 다시 정리하고 있어요"); smsSync(); };
 $("viewSms").addEventListener("click",async e=>{
@@ -3324,7 +3892,7 @@ $("viewSms").addEventListener("click",async e=>{
   if(d.smsEditx){ smsEditId=null; renderSms(); return; }
   if(d.smsSave){ const txt=($("smsTa").value||"").trim(); if(!txt){ toast("문구가 비어 있어요."); return; } smsEditId=null; await smsDo(`update public.sms_queue set body=${sqlq(txt)}, edited=true, updated_at=now() where id=${sqlq(d.smsSave)} and status='scheduled'`,"문구를 고쳤어요."); return; }
   if(d.smsNow){ await smsDo(`update public.sms_queue set send_at=now(), edited=true, updated_at=now() where id=${sqlq(d.smsNow)} and status='scheduled'`, smsSet&&smsSet.enabled?"본폰 앱이 다음 확인 때(5분 안) 보내요.":"자동 발송이 꺼져 있어요. 켜야 나가요."); return; }
-  if(d.smsCancel){ await smsDo(`update public.sms_queue set status='canceled', note='직접 취소', updated_at=now() where id=${sqlq(d.smsCancel)} and status in ('scheduled','failed')`,"이 문자는 보내지 않아요."); return; }
+  if(d.smsCancel){ await smsDo(`update public.sms_queue set status='canceled', note='직접 취소', updated_at=now() where id=${sqlq(d.smsCancel)} and status in ('scheduled','failed')`,"이 문자는 보내지 않고, 안부·보험 연락은 완료로 체크해요."); smsScheduleSync(500); return; }
   if(d.smsRetry){ await smsDo(`update public.sms_queue set status='scheduled', error=null, note=null, edited=true, send_at=greatest(now(), send_at), updated_at=now() where id=${sqlq(d.smsRetry)} and status in ('failed','canceled')`,"다시 보내도록 예약했어요."); return; }
   if(d.smsAsk){ smsAsk=d.smsAsk; renderSms(); return; }
   if(d.smsDel){ smsAsk=null; await smsDo(`update public.sms_queue set hidden=true where id=${sqlq(d.smsDel)} and status in ('sent','canceled')`,"삭제했어요."); return; }
@@ -3342,15 +3910,26 @@ const HOL_LUNAR = {
 };
 const HOL_DEF = [
   {id:"seol", name:"설날", icon:"🧧", when:"연휴 시작 이틀 전",
-   text:`안녕하세요 {이름} 😊\n현대자동차 신대치대리점 이성훈 차장입니다.\n\n벌써 설 명절이 다가왔네요.\n{차종} 타시면서 불편한 곳은 없으시죠?\n\n고향 가시는 길 장거리 운전 전에 타이어 공기압이랑 워셔액 한 번만 확인해 주세요.\n막히는 길에서는 중간중간 꼭 쉬어 가시고요!\n\n새해 복 많이 받으시고, 가족분들과 따뜻하고 넉넉한 설 보내세요 🙏\n\n{서명}`},
+   text:`안녕하세요 {이름} 😊\n현대·제네시스 이성훈 차장입니다.\n\n벌써 설 명절이 다가왔네요.\n{차종} 타시면서 불편한 곳은 없으시죠?\n\n고향 가시는 길 장거리 운전 전에 타이어 공기압이랑 워셔액 한 번만 확인해 주세요.\n막히는 길에서는 중간중간 꼭 쉬어 가시고요!\n\n새해 복 많이 받으시고, 가족분들과 따뜻하고 넉넉한 설 보내세요 🙏\n\n{서명}`},
   {id:"chuseok", name:"추석", icon:"🌕", when:"연휴 시작 이틀 전",
-   text:`안녕하세요 {이름} 😊\n현대자동차 신대치대리점 이성훈 차장입니다.\n\n어느새 추석이 코앞이네요.\n{차종} 잘 타고 계시죠?\n\n연휴에 장거리 운전하실 일 있으시면 출발 전에 타이어랑 냉각수 한 번만 봐주세요.\n길이 많이 막히니 졸릴 땐 꼭 쉬어 가시고요!\n\n보름달처럼 넉넉하고 풍성한 한가위 보내세요 🌕\n\n{서명}`},
+   text:`안녕하세요 {이름} 😊\n현대·제네시스 이성훈 차장입니다.\n\n어느새 추석이 코앞이네요.\n{차종} 잘 타고 계시죠?\n\n연휴에 장거리 운전하실 일 있으시면 출발 전에 타이어랑 냉각수 한 번만 봐주세요.\n길이 많이 막히니 졸릴 땐 꼭 쉬어 가시고요!\n\n보름달처럼 넉넉하고 풍성한 한가위 보내세요 🌕\n\n{서명}`},
   {id:"xmas", name:"크리스마스", icon:"🎄", when:"12월 24일",
-   text:`안녕하세요 {이름} 😊\n현대자동차 신대치대리점 이성훈 차장입니다.\n\n어느덧 한 해의 끝자락, 크리스마스가 왔네요 🎄\n늘 저를 믿고 찾아주셔서 정말 감사드려요.\n\n요즘 아침저녁으로 길이 얼어 있을 때가 많아서, 다리 위나 그늘진 곳은 조금만 천천히 다녀 주세요.\n\n소중한 분들과 따뜻하고 행복한 크리스마스 보내세요!\n\n{서명}`},
+   text:`안녕하세요 {이름} 😊\n현대·제네시스 이성훈 차장입니다.\n\n어느덧 한 해의 끝자락, 크리스마스가 왔네요 🎄\n늘 저를 믿고 찾아주셔서 정말 감사드려요.\n\n요즘 아침저녁으로 길이 얼어 있을 때가 많아서, 다리 위나 그늘진 곳은 조금만 천천히 다녀 주세요.\n\n소중한 분들과 따뜻하고 행복한 크리스마스 보내세요!\n\n{서명}`},
   {id:"newyear", name:"새해", icon:"🎍", when:"12월 31일",
-   text:`안녕하세요 {이름} 😊\n현대자동차 신대치대리점 이성훈 차장입니다.\n\n{새해} 새해가 밝아오네요.\n올 한 해 저를 믿고 함께해 주셔서 정말 감사했습니다 🙏\n\n새해에도 늘 안전운전 하시고,\n하시는 일 모두 잘 되시길 진심으로 응원하겠습니다.\n\n새해 복 많이 받으세요!\n\n{서명}`}
+   text:`안녕하세요 {이름} 😊\n현대·제네시스 이성훈 차장입니다.\n\n{새해} 새해가 밝아오네요.\n올 한 해 저를 믿고 함께해 주셔서 정말 감사했습니다 🙏\n\n새해에도 늘 안전운전 하시고,\n하시는 일 모두 잘 되시길 진심으로 응원하겠습니다.\n\n새해 복 많이 받으세요!\n\n{서명}`}
 ];
-const HOL_PER_DAY = 50; // 현대+BMW 합쳐 하루에 이 인원이 넘으면 전날로 나눠서 보냄 (개인 휴대폰 하루 문자 한도·스팸 감지 대비)
+// BMW 고객용 명절 문구 — 차종·차 상태·차 관리 얘기 없음 (매각하신 분도 있을 수 있음)
+const HOL_BMW = {
+  seol:`안녕하세요 {이름} 😊\nBMW 시절 인연 맺었던 이성훈 차장입니다.\n\n벌써 설 명절이 다가왔네요.\n지금은 현대·제네시스 신대치대리점에서 일하고 있어요.\n\n오가시는 길 막히는 길에서는 중간중간 꼭 쉬어 가시고요!\n\n새해 복 많이 받으시고, 가족분들과 따뜻하고 넉넉한 설 보내세요 🙏\n\n{서명}`,
+  chuseok:`안녕하세요 {이름} 😊\nBMW 시절 인연 맺었던 이성훈 차장입니다.\n\n어느새 추석이 코앞이네요.\n지금은 현대·제네시스 신대치대리점에서 일하고 있어요.\n\n연휴에 오가시는 길 많이 막히니 피곤하실 땐 꼭 쉬어 가시고요!\n\n보름달처럼 넉넉하고 풍성한 한가위 보내세요 🌕\n\n{서명}`,
+  xmas:`안녕하세요 {이름} 😊\nBMW 시절 인연 맺었던 이성훈 차장입니다.\n\n어느덧 한 해의 끝자락, 크리스마스가 왔네요 🎄\n늘 잊지 않고 기억해 주셔서 정말 감사드려요.\n\n소중한 분들과 따뜻하고 행복한 크리스마스 보내세요!\n\n{서명}`,
+  newyear:`안녕하세요 {이름} 😊\nBMW 시절 인연 맺었던 이성훈 차장입니다.\n\n어느덧 한 해의 끝자락이네요.\n올 한 해도 잊지 않고 기억해 주셔서 정말 감사했습니다 🙏\n\n따뜻한 크리스마스 보내시고, {새해} 새해에도 하시는 일 모두 잘 되시고 늘 건강하시길 진심으로 응원하겠습니다.\n\n새해 복 많이 받으세요!\n\n{서명}`
+};
+function holBodyBmw(d, r, n){
+  const P=phPool("holbmw:"+d.id,null);
+  return (P?pickBy((r.id||"")+":hol"+n.year,P,"hb"):(HOL_BMW[d.id]||holText(d))).replace(/\{이름\}/g, msgName(r)).replace(/\{차종\}\s*/g, "").replace(/\{서명\}/g, MSG_SIGN).replace(/\{새해\}/g, (n.year)+"년");
+}
+const HOL_PER_DAY = 40; // KT 기준(하루 150건 초과가 월 10회 넘으면 제한, 하루 500건 초과 제한)보다 넉넉히 낮게 // 현대+BMW 합쳐 하루에 이 인원이 넘으면 전날로 나눠서 보냄 (개인 휴대폰 하루 문자 한도·스팸 감지 대비)
 let smsHol = {}; // settings/smsHoliday: {seol:{on:true,text:"..."}, ...}
 let holEditId = null;
 const holOn = id => !(smsHol[id] && smsHol[id].on === false);
@@ -3369,7 +3948,9 @@ function holNext(d){
   return out.filter(o => o.until >= t).sort((a,b)=>a.send.localeCompare(b.send))[0] || null;
 }
 function holBody(d, r, n){
-  return holText(d).replace(/\{이름\}/g, msgName(r)).replace(/\{차종\}/g, msgCar(r)).replace(/\{서명\}/g, MSG_SIGN).replace(/\{새해\}/g, (n.year)+"년");
+  // 직접 수정한 문구가 있으면 그 문구, 아니면 이번 주 문구 묶음에서 고객마다 다르게
+  const P=(smsHol[d.id]&&smsHol[d.id].text)?null:phPool("hol:"+d.id,null);
+  return (P?pickBy((r.id||"")+":hol"+n.year,P,"h"):holText(d)).replace(/\{이름\}/g, msgName(r)).replace(/\{차종\}/g, msgCar(r)).replace(/\{서명\}/g, MSG_SIGN).replace(/\{새해\}/g, (n.year)+"년");
 }
 function holTargets(n){
   // 출고 고객 중 번호 있고, 자동 문자 안 끈 고객 (발송 3일 안쪽에 출고한 고객은 감사 문자와 겹쳐서 제외)
@@ -3383,11 +3964,11 @@ function holWanted(){
     if (!holOn(d.id)) return;
     const n = holNext(d); if (!n || n.send > hi) return;
     // 현대 → BMW 순서로 이어서 세고, 하루 HOL_PER_DAY명씩 하루씩 앞당겨 나눔
-    const list = holTargets(n).map(r => ["c", r]).concat(bmwLoaded ? bmw.filter(r => !r.smsOff && smsRecipients(r).length).sort((a,b)=>String(a.id).localeCompare(String(b.id))).map(r => ["b", r]) : []);
+    const list = holTargets(n).map(r => ["c", r]).concat(bmwLoaded && d.id!=="xmas" ? bmw.filter(r => !r.smsOff && smsRecipients(r).length).sort((a,b)=>String(a.id).localeCompare(String(b.id))).map(r => ["b", r]) : []);
     let i = 0;
     list.forEach(([pre, r]) => smsRecipients(r).forEach(p => {
       const day = smsAddDays(n.send, -Math.floor(i++ / HOL_PER_DAY));
-      out.push({key:`${pre}:${r.id}:hol:${d.id}${n.year}${p.sfx}`, cid:r.id, name:p.name, phone:p.phone, kind:"hol", label:`${d.name} 인사${pre==="b"?" (BMW)":""}`, date:day, body:holBody(d,p.r,n)});
+      out.push({key:`${pre}:${r.id}:hol:${d.id}${n.year}${p.sfx}`, cid:r.id, name:p.name, phone:p.phone, kind:"hol", label:pre==="b"&&d.id==="newyear"?"연말연시 인사 (BMW)":`${d.name} 인사${pre==="b"?" (BMW)":""}`, date:day, body:pre==="b"?holBodyBmw(d,p.r,n):holBody(d,p.r,n)});
     }));
   });
   return out;
@@ -3406,7 +3987,7 @@ function renderHol(){
         <div class="meta">${n?esc(n.label)+" · ":""}${d.when} · <span class="mono">${when}</span> · 현대 <b>${cntH}</b>명 + BMW <b>${cntB}</b>명</div></div>
         <div class="tools"><button class="check" type="button" data-hol-edit="${d.id}">${editing?"닫기":"문구 보기"}</button><button class="check${on?" on":""}" type="button" data-hol-on="${d.id}" aria-pressed="${on}">${on?"켜짐":"꺼짐"}</button></div></div>
       ${editing?`<textarea class="sm-ta" id="holTa" rows="12">${esc(holText(d))}</textarea>
-        <div class="hint">{이름} → "홍길동 고객님", {차종} → 고객 차종, {서명} → 지점·이름·번호${d.id==="newyear"?', {새해} → "2027년"':""} 으로 바뀌어 들어가요.</div>
+        <div class="hint">{이름} → "홍길동 고객님" (호칭 넣은 고객은 "홍길동 회장님"), {차종} → 고객 차종, {서명} → 지점·이름·번호${d.id==="newyear"?', {새해} → "2027년"':""} 으로 바뀌어 들어가요.</div>
         <div class="tools"><button class="btn primary" type="button" data-hol-save="${d.id}">문구 저장</button>${custom?`<button class="btn ghost" type="button" data-hol-reset="${d.id}">기본 문구로</button>`:""}</div>`:""}
     </div>`;
   }).join("");
@@ -3518,23 +4099,32 @@ applyFold();
 
 // ===== 출고 고객(BMW): BMW 근무 시절 출고 고객 명단. 자동 문자는 명절·새해·크리스마스 인사 + 3개월마다 안부만 =====
 let bmwCol=null, bmw=[], bmwLoaded=false, bmwEditId=null, bmwAsk=null, bmwSet={}, bmwTplOpen=false;
-const BMW_TEXT=`안녕하세요 {이름} 😊\n예전에 BMW에서 인연 맺었던 이성훈입니다.\n\n{차종} 잘 타고 계시죠?\n요즘 날씨가 자주 바뀌어서 안부 겸 연락드렸어요.\n\n저는 지금 현대자동차 신대치대리점에서 차장으로 일하고 있어요.\n차 관련해서 궁금하신 거나 정비·보험처럼 도움 필요하신 일 있으면 언제든 편하게 연락 주세요.\n\n늘 건강하시고 좋은 일만 가득하시길 바랄게요 🙏\n\n${MSG_SIGN}`;
+const BMW_TEXT=`안녕하세요 {이름} 😊\nBMW 시절 인연 맺었던 이성훈 차장입니다.\n요즘 날씨가 자주 바뀌어서 안부 겸 연락드렸어요. 잘 지내고 계시죠?\n\n저는 지금 현대·제네시스 신대치대리점에서 차장으로 일하고 있어요.\n브랜드는 바뀌었지만 도움 필요하신 일 있으면 예전처럼 편하게 연락 주세요.\n\n늘 건강하시고 좋은 일만 가득하시길 바랄게요 🙏\n\n${MSG_SIGN}`;
 const bmwOn=()=>bmwSet.on!==false;
 const bmwText=()=>bmwSet.text||BMW_TEXT;
-// 3개월마다 안부: 출고일(없으면 등록일) 기준으로 3·6·9·12…개월째 되는 날
+// 6개월마다 안부: 출고일(없으면 등록일) 기준으로 6·12·18…개월째 되는 날, 2026-11-01 이후부터만
+const BMW_CARE_START="2026-11-01";
+// 출고일이 없는 고객은 고객마다 11월~4월 사이 평일 하루를 골라(항상 같은 날) 6개월마다 보냄 → 하루에 몰리지 않게
+const bmwWeekday=s=>{ const t=new Date(s+"T00:00:00"), w=t.getDay(); return w===6?smsAddDays(s,2):w===0?smsAddDays(s,1):s; };
 function bmwNextCare(r){
-  const base=/^\d{4}-\d{2}-\d{2}$/.test(r.deliveredAt||"")?r.deliveredAt:String(r.createdAt||"").slice(0,10);
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(base)) return null;
-  const lo=smsAddDays(todayStr(),-7);
-  for(let k=1;k<400;k++){ const d=dstr(addMonths(base,k*3)); if(d>=lo) return d; }
+  const has=/^\d{4}-\d{2}-\d{2}$/.test(r.deliveredAt||"");
+  const w=smsAddDays(todayStr(),-7), lo=w>BMW_CARE_START?w:BMW_CARE_START;
+  if(!has){
+    const first=smsAddDays(BMW_CARE_START, msgSeed("bmwcare:"+(r.id||r.phone||r.name))%181);
+    for(let k=0;k<200;k++){ const d=bmwWeekday(dstr(addMonths(first,k*6))); if(d>=lo) return d; }
+    return null;
+  }
+  const base=r.deliveredAt;
+  for(let k=1;k<200;k++){ const d=dstr(addMonths(base,k*6)); if(d>=lo) return d; }
   return null;
 }
 // 명절 인사와 7일 안쪽으로 겹치면 그 분기 안부는 건너뜀
 function bmwNearHoliday(d){
-  return HOL_DEF.some(h=>{ if(!holOn(h.id)) return false; const n=holNext(h); if(!n) return false;
-    const a=new Date(d), b=new Date(n.send); return Math.abs(a-b)<=7*86400000; });
+  // BMW 명절 인사는 하루 인원 나눔 때문에 2~3주 앞당겨 나갈 수 있어서, 앞뒤 30일 안쪽 안부는 건너뜀 (크리스마스는 BMW 미발송)
+  return HOL_DEF.some(h=>{ if(h.id==="xmas"||!holOn(h.id)) return false; const n=holNext(h); if(!n) return false;
+    const a=new Date(d), b=new Date(n.send); return Math.abs(a-b)<=30*86400000; });
 }
-function bmwBody(r){ return bmwText().replace(/\{이름\}/g,msgName(r)).replace(/\{차종\}/g,msgCar(r)).replace(/\{서명\}/g,MSG_SIGN); }
+function bmwBody(r,date){ if(!bmwSet.text) return bmwAutoBody(r,date); return bmwText().replace(/\{이름\}/g,msgName(r)).replace(/\{차종\}/g,msgCar(r)).replace(/\{서명\}/g,MSG_SIGN); }
 // smsWanted()에 더해짐
 function bmwWanted(){
   if(!bmwLoaded) return [];
@@ -3545,7 +4135,7 @@ function bmwWanted(){
     if(bmwOn()){
       const d=bmwNextCare(r);
       if(d && d>=lo && d<=hi && !bmwNearHoliday(d))
-        rc.forEach(p=>out.push({key:`b:${r.id}:q:${d}${p.sfx}`, cid:r.id, name:p.name, phone:p.phone, kind:"care", label:"BMW 고객 3개월 안부", date:d, body:bmwBody(p.r)}));
+        rc.forEach(p=>out.push({key:`b:${r.id}:q:${d}${p.sfx}`, cid:r.id, name:p.name, phone:p.phone, kind:"care", label:"BMW 고객 6개월 안부", date:d, body:bmwBody(p.r,d)}));
     }
     // 명절 인사는 holWanted()에서 현대 고객과 함께 하루 인원을 나눠서 만듦
   });
@@ -3555,11 +4145,11 @@ function bmwRow(r){
   const nx=bmwNextCare(r), editing=bmwEditId===r.id;
   if(editing) return bmwFormHTML(r);
   return `<article class="bmw-row">
-    <div class="who" style="min-width:0"><b>${esc(r.name||"(이름 없음)")}</b><span class="badge ref">⭐ BMW</span>${r.smsOff?'<span class="badge ex">자동 문자 끔</span>':""}
+    <div class="who" style="min-width:0"><b>${nmH(r)}</b><span class="badge ref">⭐ BMW</span>${r.smsOff?'<span class="badge ex">자동 문자 끔</span>':""}
       ${r.phone?`<div class="phone mono">${esc(r.phone)} <button class="copy" type="button" data-copy="${esc(r.phone)}">복사</button></div>`:'<div class="meta">번호 없음</div>'}</div>
     <div style="min-width:0"><div class="car">${esc(r.model||"차종 미입력")}</div>${r.memo?`<div class="meta">${esc(r.memo)}</div>`:""}</div>
     <div class="dates"><span>출고</span><span class="mono">${fmt(r.deliveredAt)}</span><span>다음 안부</span><span class="mono">${nx?fmt(nx):"–"}</span></div>
-    <div class="tools"><button class="btn" type="button" data-bmw-edit="${esc(r.id)}">수정</button></div>
+    <div class="tools">${smsTglHTML("b",r)}<button class="btn" type="button" data-bmw-edit="${esc(r.id)}">수정</button></div>
   </article>`;
 }
 function bmwFormHTML(r){
@@ -3568,6 +4158,7 @@ function bmwFormHTML(r){
   return `<article class="bmw-row bmw-form">
     <fieldset><legend>${isNew?"BMW 출고 고객 추가":"BMW 출고 고객 수정"}</legend>
       <label>이름<input id="bf_name" value="${esc(r.name||"")}" placeholder="예: 홍길동(김영희)"></label>
+      <label>호칭<input id="bf_honor" value="${esc(r.honor||"")}" placeholder="예: 대표님 (비우면 고객님)"></label>
       <label>전화번호<input id="bf_phone" value="${esc(r.phone||"")}" inputmode="tel" placeholder="010-0000-0000 (여러 개면 괄호로)"></label>
       <label>차종<input id="bf_model" value="${esc(r.model||"")}" placeholder="예: BMW 520i"></label>
       <label>출고일<input id="bf_date" value="${esc(r.deliveredAt||"")}" placeholder="예: 2021-05-03 (모르면 비워두세요)"></label>
@@ -3589,7 +4180,8 @@ function renderBmw(){
   // 3개월 안부 설정 박스
   const on=bmwOn(), sw=$("bmwCareOn"); sw.setAttribute("aria-pressed",on); sw.textContent=on?"켜짐":"꺼짐";
   $("bmwTplBody").hidden=!bmwTplOpen; $("bmwTplBtn").textContent=bmwTplOpen?"닫기":"문구 보기";
-  if(bmwTplOpen && !$("bmwTa").dataset.init){ $("bmwTa").value=bmwText(); $("bmwTa").dataset.init="1"; }
+  if(bmwTplOpen && !$("bmwTa").dataset.init){ $("bmwTa").value=bmwSet.text||bmwAutoBody({id:"sample",name:"홍길동",deliveredAt:smsAddDays(todayStr(),-3*365-30)},todayStr()); $("bmwTa").dataset.init="1"; }
+  $("bmwTaHint").innerHTML=bmwSet.text?'직접 저장한 문구로 모든 고객에게 나가요. {이름} → "홍길동 고객님" (호칭 넣은 고객은 "홍길동 회장님") · 차 얘기는 넣지 마세요(매각하신 분도 있어요). <b>기본 문구로</b>를 누르면 자동 문구로 돌아가요.':'지금은 <b>자동 문구</b>예요 — 위는 예시이고, 고객·계절·인연 맺은 햇수에 맞춰 문장이 매번 달라져요. 차 얘기는 넣지 않아요. 고쳐서 저장하면 그 문구로 모든 고객에게 똑같이 나가요({이름} 사용 가능).';
   if(!bmwTplOpen) delete $("bmwTa").dataset.init;
 }
 async function bmwSaveSet(patch){
@@ -3599,10 +4191,10 @@ async function bmwSaveSet(patch){
 $("bq").addEventListener("input",renderBmw);
 $("bmwAdd").onclick=()=>{ bmwEditId="new"; renderBmw(); const f=$("bf_name"); if(f) f.focus(); };
 $("bmwPasteBtn").onclick=()=>{ $("bmwPaste").hidden=!$("bmwPaste").hidden; };
-$("bmwCareOn").onclick=async()=>{ if(await bmwSaveSet({on:!bmwOn()})){ toast(bmwOn()?"3개월 안부를 껐어요.":"3개월 안부를 켰어요."); smsScheduleSync(800); } };
+$("bmwCareOn").onclick=async()=>{ if(await bmwSaveSet({on:!bmwOn()})){ toast(bmwOn()?"6개월 안부를 껐어요.":"6개월 안부를 켰어요."); smsScheduleSync(800); } };
 $("bmwTplBtn").onclick=()=>{ bmwTplOpen=!bmwTplOpen; renderBmw(); };
 $("bmwTplSave").onclick=async()=>{ const t=($("bmwTa").value||"").trim(); if(!t){ toast("문구가 비어 있어요."); return; } if(await bmwSaveSet({text:t})){ toast("문구를 저장했어요."); smsScheduleSync(800); } };
-$("bmwTplReset").onclick=async()=>{ if(await bmwSaveSet({text:null})){ $("bmwTa").value=BMW_TEXT; toast("기본 문구로 돌렸어요."); smsScheduleSync(800); } };
+$("bmwTplReset").onclick=async()=>{ if(await bmwSaveSet({text:null})){ bmwSet.text=null; delete $("bmwTa").dataset.init; renderBmw(); toast("자동 문구로 돌렸어요."); smsScheduleSync(800); } };
 // 여러 명 붙여넣기: 한 줄에 한 명 "이름, 번호, 차종, 출고일" (쉼표나 탭으로 구분, 번호·출고일은 순서 상관없이 알아봄)
 $("bmwPasteSave").onclick=async()=>{
   if(!bmwCol) return;
@@ -3628,7 +4220,7 @@ $("bmwList").addEventListener("click",async e=>{
   if(d.bmwAsk){ bmwAsk=d.bmwAsk; renderBmw(); return; }
   if(d.bmwDel!==undefined && bmwCol){ try{ await bmwCol.doc(d.bmwDel).delete(); toast("삭제했어요."); }catch(_){ toast("삭제하지 못했어요."); } bmwEditId=null; bmwAsk=null; smsScheduleSync(800); return; }
   if(d.bmwSave!==undefined && bmwCol){
-    const data={name:$("bf_name").value.trim(), phone:$("bf_phone").value.trim(), model:$("bf_model").value.trim(), deliveredAt:normDate($("bf_date").value)||"", memo:$("bf_memo").value.trim(), smsOff:$("bf_off").checked, updatedAt:new Date().toISOString()};
+    const data={name:$("bf_name").value.trim(), honor:($("bf_honor")?$("bf_honor").value.trim():""), phone:$("bf_phone").value.trim(), model:$("bf_model").value.trim(), deliveredAt:normDate($("bf_date").value)||"", memo:$("bf_memo").value.trim(), smsOff:$("bf_off").checked, updatedAt:new Date().toISOString()};
     if(!data.name&&!data.phone){ toast("이름이나 전화번호를 넣어 주세요."); return; }
     if($("bf_date").value.trim()&&!data.deliveredAt){ toast("출고일 형식을 확인해 주세요. 예: 2021-05-03"); return; }
     b.disabled=true;
@@ -3649,7 +4241,7 @@ render();
   try{ passets = await claude.use("assets"); }catch(_){ passets=null; }
   pevcol = db.collection("events");
   Promise.resolve(claude.use("mcp")).then(m=>{ gmcp=m||null; if(gmcp){ gSet("wait"); gRange=""; gWatch(); ibStart(); smsStart(); } }).catch(()=>{ gmcp=null; });
-  pevcol.onSnapshot(snap=>{ pevents=snap.docs.map(d=>Object.assign({id:d.id},d.data())); renderPC(); renderAlertBar(); if(pKind==="day") pOpenDay(pArg); }, ()=>{});
+  pevcol.onSnapshot(snap=>{ pevents=snap.docs.map(d=>Object.assign({id:d.id},d.data())); window.__pevLoaded=true; renderPC(); renderAlertBar(); if(pKind==="day") pOpenDay(pArg); }, ()=>{});
   pcol = db.collection("prospects");
   pcol.onSnapshot(snap=>{ prospects=snap.docs.map(d=>Object.assign({id:d.id},d.data())); ploaded=true; renderPC(); renderAlertBar(); pRefresh(); pAutoNewcar(); pDoneSync(); if(all.some(r=>r.prospectId)) render(); }, ()=>{ ploaded=true; poffline=true; renderPC(); });
   if(await claude.use("downloads")) $("csvBtn").hidden=false;
